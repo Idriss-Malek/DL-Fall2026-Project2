@@ -1,0 +1,2746 @@
+{
+ "final recipe": {
+  "stages": {
+   "SFT": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.977638888888889,
+    "pass_at_k": 0.9988888888888888,
+    "majority": 0.9866666666666667,
+    "never": 0.3333333333333333,
+    "sometimes": 20.666666666666668,
+    "always": 279.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9783333333333334,
+      "pass_at_k": 1.0,
+      "majority": 0.9833333333333333,
+      "never": 0,
+      "sometimes": 23,
+      "always": 277
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9733333333333334,
+      "pass_at_k": 1.0,
+      "majority": 0.9866666666666667,
+      "never": 0,
+      "sometimes": 24,
+      "always": 276
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.98125,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.99,
+      "never": 1,
+      "sometimes": 15,
+      "always": 284
+     }
+    ]
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9770833333333333,
+    "pass_at_k": 0.9977777777777778,
+    "majority": 0.9855555555555555,
+    "never": 0.6666666666666666,
+    "sometimes": 19.333333333333332,
+    "always": 280.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9783333333333334,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.9866666666666667,
+      "never": 1,
+      "sometimes": 17,
+      "always": 282
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.97125,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.98,
+      "never": 1,
+      "sometimes": 23,
+      "always": 276
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9816666666666667,
+      "pass_at_k": 1.0,
+      "majority": 0.99,
+      "never": 0,
+      "sometimes": 18,
+      "always": 282
+     }
+    ]
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9858333333333333,
+    "pass_at_k": 0.9966666666666667,
+    "majority": 0.9888888888888889,
+    "never": 1.0,
+    "sometimes": 10.0,
+    "always": 289.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9916666666666667,
+      "pass_at_k": 1.0,
+      "majority": 0.9966666666666667,
+      "never": 0,
+      "sometimes": 8,
+      "always": 292
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9770833333333333,
+      "pass_at_k": 0.99,
+      "majority": 0.98,
+      "never": 3,
+      "sometimes": 11,
+      "always": 286
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.98875,
+      "pass_at_k": 1.0,
+      "majority": 0.99,
+      "never": 0,
+      "sometimes": 11,
+      "always": 289
+     }
+    ]
+   },
+   "T=1.4 +100": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9877777777777778,
+    "pass_at_k": 0.9988888888888888,
+    "majority": 0.9922222222222222,
+    "never": 0.3333333333333333,
+    "sometimes": 8.666666666666666,
+    "always": 291.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9883333333333333,
+      "pass_at_k": 1.0,
+      "majority": 0.9933333333333333,
+      "never": 0,
+      "sometimes": 8,
+      "always": 292
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.98375,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.99,
+      "never": 1,
+      "sometimes": 11,
+      "always": 288
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.99125,
+      "pass_at_k": 1.0,
+      "majority": 0.9933333333333333,
+      "never": 0,
+      "sometimes": 7,
+      "always": 293
+     }
+    ]
+   },
+   "T=1.4 +200": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9877777777777778,
+    "pass_at_k": 0.9955555555555556,
+    "majority": 0.9922222222222222,
+    "never": 1.3333333333333333,
+    "sometimes": 8.333333333333334,
+    "always": 290.3333333333333,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9895833333333334,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.9933333333333333,
+      "never": 1,
+      "sometimes": 6,
+      "always": 293
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9808333333333333,
+      "pass_at_k": 0.9933333333333333,
+      "majority": 0.9866666666666667,
+      "never": 2,
+      "sometimes": 12,
+      "always": 286
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9929166666666667,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.9966666666666667,
+      "never": 1,
+      "sometimes": 7,
+      "always": 292
+     }
+    ]
+   }
+  },
+  "transitions": {
+   "always->always": 830,
+   "sometimes->sometimes": 19,
+   "sometimes->always": 40,
+   "sometimes->never": 3,
+   "always->never": 1,
+   "always->sometimes": 6,
+   "never->always": 1
+  },
+  "errors": {
+   "SFT": {
+    "seeds": 3,
+    "fine": {
+     "sum": 61,
+     "assembly": 7,
+     "difference": 63,
+     "carry": 5,
+     "borrow": 3,
+     "plan": 4,
+     "format": 16,
+     "digit fact": 1,
+     "product": 1
+    },
+    "coarse": {
+     "carry or borrow": 8,
+     "one-digit fact": 1,
+     "multiplication fact": 1,
+     "sum or difference without columns": 124,
+     "copying": 7,
+     "format or skipped step": 20
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 2,
+      "one-digit fact": 1,
+      "copying": 1
+     },
+     "a-b": {
+      "carry or borrow": 1
+     },
+     "a*d": {
+      "copying": 5,
+      "carry or borrow": 3
+     },
+     "a+d*d": {},
+     "(a-b)*d": {
+      "carry or borrow": 2,
+      "format or skipped step": 1,
+      "copying": 1
+     },
+     "a*b-c": {
+      "sum or difference without columns": 124,
+      "format or skipped step": 19,
+      "multiplication fact": 1
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397"
+     ],
+     "difference": [
+      "13 * 67 - 84 -> 871 - 84 = 887",
+      "27 * 56 - 19 -> 1512 - 19 = 1503",
+      "27 * 56 - 19 -> 1512 - 19 = 1503"
+     ],
+     "carry": [
+      "34 + 86 -> 34 + 86: 4+6=10, 3+8=11 = 110",
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5=6 = 60"
+     ],
+     "borrow": [
+      "76 - 37 -> 76 - 37: 6-7=1, 7-3=4 = 41",
+      "(62 - 13) * 7 -> 62 - 13: 2-3= -1, 6-1=5 = 51",
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6=2 = 21"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "format": [
+      "(81 - 62) * 2 -> 81 - 62: 1-2=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-("
+     ],
+     "digit fact": [
+      "52 + 86 -> 52 + 86: 2+6=12, 5+8+1=14 = 142"
+     ],
+     "product": [
+      "35 * 66 - 69 -> 35 * 60 = 1800 + 240 = 2040"
+     ]
+    }
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "fine": {
+     "sum": 51,
+     "assembly": 8,
+     "difference": 79,
+     "carry": 5,
+     "plan": 3,
+     "borrow": 2,
+     "format": 15,
+     "digit fact": 1,
+     "product": 1
+    },
+    "coarse": {
+     "carry or borrow": 7,
+     "one-digit fact": 1,
+     "multiplication fact": 1,
+     "sum or difference without columns": 130,
+     "copying": 8,
+     "format or skipped step": 18
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 2,
+      "one-digit fact": 1,
+      "copying": 1
+     },
+     "a-b": {},
+     "a*d": {
+      "copying": 5,
+      "carry or borrow": 3
+     },
+     "a+d*d": {},
+     "(a-b)*d": {
+      "copying": 2,
+      "carry or borrow": 2,
+      "format or skipped step": 1
+     },
+     "a*b-c": {
+      "sum or difference without columns": 130,
+      "format or skipped step": 17,
+      "multiplication fact": 1
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506"
+     ],
+     "assembly": [
+      "(99 - 42) * 8 -> 57 * 8 = 400 + 56: 0+6=6, 0+5=5 = 406",
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397"
+     ],
+     "difference": [
+      "13 * 67 - 84 -> 871 - 84 = 867",
+      "13 * 67 - 84 -> 871 - 84 = 887",
+      "13 * 67 - 84 -> 871 - 84 = 867"
+     ],
+     "carry": [
+      "34 + 86 -> 34 + 86: 4+6=10, 3+8=11 = 110",
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5=6 = 60"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "borrow": [
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6=2 = 2 - 1=1 = 12"
+     ],
+     "format": [
+      "(81 - 62) * 2 -> 81 - 62: 1-2=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-("
+     ],
+     "digit fact": [
+      "52 + 86 -> 52 + 86: 2+6=12, 5+8+1=14 = 142"
+     ],
+     "product": [
+      "35 * 66 - 69 -> 35 * 60 = 1800 + 240 = 2040"
+     ]
+    }
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "fine": {
+     "sum": 33,
+     "digit fact": 1,
+     "difference": 51,
+     "borrow": 3,
+     "plan": 3,
+     "assembly": 4,
+     "carry": 3,
+     "format": 3,
+     "final line": 1
+    },
+    "coarse": {
+     "carry or borrow": 6,
+     "one-digit fact": 1,
+     "multiplication fact": 0,
+     "sum or difference without columns": 84,
+     "copying": 5,
+     "format or skipped step": 6
+    },
+    "by_template": {
+     "a+b": {
+      "copying": 1
+     },
+     "a-b": {},
+     "a*d": {
+      "copying": 3,
+      "carry or borrow": 3
+     },
+     "a+d*d": {
+      "one-digit fact": 1
+     },
+     "(a-b)*d": {
+      "carry or borrow": 3
+     },
+     "a*b-c": {
+      "sum or difference without columns": 84,
+      "format or skipped step": 6,
+      "copying": 1
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2596"
+     ],
+     "digit fact": [
+      "75 + 3 * 5 -> 75 + 15: 5+5=10, 7+1+1=8 = 80"
+     ],
+     "difference": [
+      "78 * 97 - 68 -> 7566 - 68 = 7508",
+      "78 * 97 - 68 -> 7566 - 68 = 7508"
+     ],
+     "borrow": [
+      "(62 - 13) * 7 -> 62 - 13: 2-3= -1, 6-1=5 = 51",
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6=2 = 2 - 1=1 = 12",
+      "(81 - 62) * 2 -> 81 - 62: 1-2= \"-2\", 8-6=2 = 22"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 307",
+      "57 + 69 -> 57 + 69: 7+9=16, 5+6+1=12 = 121"
+     ],
+     "carry": [
+      "26 * 4 -> 26 * 4 = 80 + 24: 0+4=4, 8+2=10, 1+1=2 = 204",
+      "26 * 4 -> 26 * 4 = 80 + 24: 0+4=4, 8+2=10, 1+1=2 = 204"
+     ],
+     "format": [
+      "40 * 95 - 50 -> 40 * 5 = 200 + 0 = 200",
+      "40 * 95 - 50 -> 40 * 5 = 200 + 0 = 200",
+      "40 * 95 - 50 -> 40 * 5 = 200 + 0 = 200"
+     ],
+     "final line": [
+      "47 * 70 - 90 -> Final result: 3200"
+     ]
+    }
+   },
+   "T=1.4 +100": {
+    "seeds": 3,
+    "fine": {
+     "sum": 25,
+     "difference": 53,
+     "borrow": 4,
+     "plan": 1,
+     "assembly": 2,
+     "carry": 3
+    },
+    "coarse": {
+     "carry or borrow": 7,
+     "one-digit fact": 0,
+     "multiplication fact": 0,
+     "sum or difference without columns": 78,
+     "copying": 2,
+     "format or skipped step": 1
+    },
+    "by_template": {
+     "a+b": {},
+     "a-b": {},
+     "a*d": {
+      "copying": 2,
+      "carry or borrow": 3
+     },
+     "a+d*d": {},
+     "(a-b)*d": {
+      "carry or borrow": 4
+     },
+     "a*b-c": {
+      "sum or difference without columns": 78,
+      "format or skipped step": 1
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2596"
+     ],
+     "difference": [
+      "78 * 97 - 68 -> 7566 - 68 = 7508",
+      "78 * 97 - 68 -> 7566 - 68 = 7508",
+      "78 * 97 - 68 -> 7566 - 68 = 7508"
+     ],
+     "borrow": [
+      "(62 - 13) * 7 -> 62 - 13: 2-3= -1, 6-1=5 = 51",
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6=2 = 21",
+      "(81 - 62) * 2 -> 81 - 62: 1-2= \"-2\", 8-6=2 = 22"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397"
+     ],
+     "carry": [
+      "56 * 9 -> 56 * 9 = 450 + 54: 0+4=4, 5+5=10 = 404",
+      "56 * 9 -> 56 * 9 = 450 + 54: 0+4=4, 5+5=10 = 404",
+      "56 * 9 -> 56 * 9 = 450 + 54: 0+4=4, 5+5=10 = 404"
+     ]
+    }
+   },
+   "T=1.4 +200": {
+    "seeds": 3,
+    "fine": {
+     "sum": 32,
+     "difference": 50,
+     "plan": 3,
+     "assembly": 3
+    },
+    "coarse": {
+     "carry or borrow": 0,
+     "one-digit fact": 0,
+     "multiplication fact": 0,
+     "sum or difference without columns": 82,
+     "copying": 3,
+     "format or skipped step": 3
+    },
+    "by_template": {
+     "a+b": {},
+     "a-b": {},
+     "a*d": {
+      "copying": 3
+     },
+     "a+d*d": {},
+     "(a-b)*d": {},
+     "a*b-c": {
+      "sum or difference without columns": 82,
+      "format or skipped step": 3
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2596"
+     ],
+     "difference": [
+      "78 * 97 - 68 -> 7566 - 68 = 7598",
+      "78 * 97 - 68 -> 7566 - 68 = 7508",
+      "48 * 64 - 67 -> 3072 - 67 = 2905"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397",
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397"
+     ]
+    }
+   }
+  },
+  "transitions_to": "T=1.4 +200"
+ },
+ "SFT on 10% of train": {
+  "stages": {
+   "SFT": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.5534722222222223,
+    "pass_at_k": 0.8577777777777778,
+    "majority": 0.6877777777777778,
+    "never": 42.666666666666664,
+    "sometimes": 210.33333333333334,
+    "always": 47.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.5341666666666667,
+      "pass_at_k": 0.8266666666666667,
+      "majority": 0.6733333333333333,
+      "never": 52,
+      "sometimes": 201,
+      "always": 47
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.5270833333333333,
+      "pass_at_k": 0.87,
+      "majority": 0.66,
+      "never": 39,
+      "sometimes": 227,
+      "always": 34
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.5991666666666666,
+      "pass_at_k": 0.8766666666666667,
+      "majority": 0.73,
+      "never": 37,
+      "sometimes": 203,
+      "always": 60
+     }
+    ]
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.6572222222222223,
+    "pass_at_k": 0.8766666666666666,
+    "majority": 0.7255555555555556,
+    "never": 37.0,
+    "sometimes": 159.0,
+    "always": 104.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.63875,
+      "pass_at_k": 0.8766666666666667,
+      "majority": 0.7266666666666667,
+      "never": 37,
+      "sometimes": 173,
+      "always": 90
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.6366666666666667,
+      "pass_at_k": 0.8933333333333333,
+      "majority": 0.7166666666666667,
+      "never": 32,
+      "sometimes": 184,
+      "always": 84
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.69625,
+      "pass_at_k": 0.86,
+      "majority": 0.7333333333333333,
+      "never": 42,
+      "sometimes": 120,
+      "always": 138
+     }
+    ]
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.8427777777777777,
+    "pass_at_k": 0.9222222222222222,
+    "majority": 0.8522222222222222,
+    "never": 23.333333333333332,
+    "sometimes": 54.666666666666664,
+    "always": 222.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.8529166666666667,
+      "pass_at_k": 0.9233333333333333,
+      "majority": 0.8633333333333333,
+      "never": 23,
+      "sometimes": 49,
+      "always": 228
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.8645833333333334,
+      "pass_at_k": 0.9566666666666667,
+      "majority": 0.87,
+      "never": 13,
+      "sometimes": 58,
+      "always": 229
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.8108333333333333,
+      "pass_at_k": 0.8866666666666667,
+      "majority": 0.8233333333333334,
+      "never": 34,
+      "sometimes": 57,
+      "always": 209
+     }
+    ]
+   }
+  },
+  "transitions": {
+   "always->always": 138,
+   "sometimes->always": 494,
+   "never->always": 34,
+   "sometimes->sometimes": 107,
+   "sometimes->never": 30,
+   "never->sometimes": 54,
+   "never->never": 40,
+   "always->sometimes": 3
+  },
+  "errors": {
+   "SFT": {
+    "seeds": 3,
+    "fine": {
+     "product": 223,
+     "borrow": 678,
+     "digit lookup": 260,
+     "format": 702,
+     "carry": 953,
+     "copy": 51,
+     "assembly": 174,
+     "difference": 71,
+     "sum": 67,
+     "digit fact": 21,
+     "plan": 14,
+     "final line": 1
+    },
+    "coarse": {
+     "carry or borrow": 1631,
+     "one-digit fact": 21,
+     "multiplication fact": 223,
+     "sum or difference without columns": 138,
+     "copying": 486,
+     "format or skipped step": 716
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 432,
+      "copying": 56,
+      "format or skipped step": 2,
+      "one-digit fact": 1
+     },
+     "a-b": {
+      "carry or borrow": 331,
+      "copying": 55,
+      "format or skipped step": 93,
+      "one-digit fact": 9
+     },
+     "a*d": {
+      "multiplication fact": 75,
+      "copying": 152,
+      "format or skipped step": 52,
+      "carry or borrow": 120,
+      "one-digit fact": 5
+     },
+     "a+d*d": {
+      "carry or borrow": 322,
+      "copying": 54,
+      "multiplication fact": 6,
+      "format or skipped step": 22,
+      "one-digit fact": 2
+     },
+     "(a-b)*d": {
+      "carry or borrow": 426,
+      "multiplication fact": 25,
+      "copying": 146,
+      "format or skipped step": 118,
+      "one-digit fact": 4
+     },
+     "a*b-c": {
+      "format or skipped step": 429,
+      "copying": 23,
+      "sum or difference without columns": 138,
+      "multiplication fact": 117
+     }
+    },
+    "examples": {
+     "product": [
+      "17 * 9 -> 17 * 9 = 100 + 63: 0+3=3, 0+6=6 = 163",
+      "17 * 9 -> 17 * 9 = 100 + 63: 0+3=3, 0+6=6 = 1063",
+      "(75 - 23) * 7 -> 52 * 7 = 350 + 7: 0+7=7 = 357"
+     ],
+     "borrow": [
+      "79 - 78 -> 79 - 78: 9-8=1, 7-1-7=1 = 11",
+      "(75 - 23) * 7 -> 75 - 23: 15-3=12, 7-2=5 = 52",
+      "(75 - 23) * 7 -> 75 - 23: 15-3=12, 7-1-2=4 = 42"
+     ],
+     "digit lookup": [
+      "79 - 78 -> 79 - 78: 9-8=1, 7-1=6 = 61",
+      "79 - 78 -> 79 - 78: 9-8=1, 7-1=6 = 61",
+      "79 - 78 -> 79 - 78: 9-8=1, 7-1=6 = 61"
+     ],
+     "format": [
+      "66 * 78 - 26 -> 66 * 78 = 7000 + 516: 0+6=6, 0+5=5 = 7516",
+      "39 * 64 - 29 -> 39 * 4 = 120",
+      "45 * 2 -> 45 * 2 = 80"
+     ],
+     "carry": [
+      "50 + 8 * 9 -> 50 + 72: 0+2=2, 5+7+1=13 = 132",
+      "50 + 8 * 9 -> 50 + 72: 0+2=2, 5+7+1=13 = 132",
+      "50 + 8 * 9 -> 50 + 72: 0+2=2, 5+7+1=13 = 132"
+     ],
+     "copy": [
+      "39 * 64 - 29 -> 39 * 6 = 180 + 54 = 234",
+      "(89 - 18) * 6 -> 17 * 6 = 60 + 42: 0+2=2, 6+4=10 = 102",
+      "96 + 3 * 3 -> 9 + 6: 0+6=6, 9+1=10 = 106"
+     ],
+     "assembly": [
+      "(99 - 42) * 8 -> 57 * 8 = 400 + 56: 0+6=6, 0+5=5 = 406",
+      "45 * 2 -> 45 * 2 = 80 + 10: 0+0=0, 8+1=9 = 98",
+      "45 * 2 -> 45 * 2 = 80 + 10: 0+0=0, 8+1=9 = 98"
+     ],
+     "difference": [
+      "72 * 85 - 44 -> 6120 - 44 = 5076",
+      "11 * 49 - 65 -> 539 - 65 = 434",
+      "56 * 78 - 25 -> 4368 - 25 = 4365"
+     ],
+     "sum": [
+      "72 * 85 - 44 -> 5760 + 360 = 6080",
+      "63 * 73 - 16 -> 63 * 3 = 180 + 9 = 199",
+      "63 * 73 - 16 -> 63 * 3 = 180 + 9 = 199"
+     ],
+     "digit fact": [
+      "(90 - 36) * 8 -> 90 - 36: 10-6=4, 9-1-3=6 = 64",
+      "81 - 34 -> 81 - 34: 11-4=7, 8-1-3=2 = 27",
+      "35 + 4 * 9 -> 35 + 36: 5+6=11, 3+3+1=5 = 511"
+     ],
+     "plan": [
+      "17 * 74 - 81 -> 17 * 74 = 7 * 70 + 7 * 4",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "final line": [
+      "94 * 2 -> FINAL: 188 {}"
+     ]
+    }
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "fine": {
+     "product": 181,
+     "digit lookup": 192,
+     "borrow": 584,
+     "carry": 788,
+     "copy": 38,
+     "assembly": 114,
+     "difference": 60,
+     "sum": 93,
+     "format": 399,
+     "plan": 13,
+     "digit fact": 6
+    },
+    "coarse": {
+     "carry or borrow": 1372,
+     "one-digit fact": 6,
+     "multiplication fact": 181,
+     "sum or difference without columns": 153,
+     "copying": 344,
+     "format or skipped step": 412
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 361,
+      "copying": 52
+     },
+     "a-b": {
+      "copying": 18,
+      "carry or borrow": 282,
+      "format or skipped step": 100,
+      "one-digit fact": 2
+     },
+     "a*d": {
+      "multiplication fact": 54,
+      "copying": 106,
+      "format or skipped step": 37,
+      "carry or borrow": 104,
+      "one-digit fact": 2
+     },
+     "a+d*d": {
+      "carry or borrow": 233,
+      "copying": 46,
+      "format or skipped step": 7,
+      "one-digit fact": 1
+     },
+     "(a-b)*d": {
+      "carry or borrow": 392,
+      "multiplication fact": 27,
+      "format or skipped step": 61,
+      "copying": 106,
+      "one-digit fact": 1
+     },
+     "a*b-c": {
+      "copying": 16,
+      "sum or difference without columns": 153,
+      "format or skipped step": 207,
+      "multiplication fact": 100
+     }
+    },
+    "examples": {
+     "product": [
+      "17 * 9 -> 17 * 9 = 100 + 63: 0+3=3, 0+6=6 = 163",
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 45: 0+5=5, 0+4=4 = 545",
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 30: 0+0=0, 5+3=8 = 88"
+     ],
+     "digit lookup": [
+      "79 - 78 -> 79 - 78: 9-8=1, 7-1=6 = 61",
+      "15 * 8 -> 15 * 8 = 80 + 40: 0+0=0, 0+4=4 = 840",
+      "15 * 8 -> 15 * 8 = 80 + 40: 0+0=0, 0+4=4 = 840"
+     ],
+     "borrow": [
+      "79 - 78 -> 79 - 78: 19-8=11, 7-1-7=0 = 11",
+      "(75 - 23) * 7 -> 75 - 23: 15-3=12, 7-2=5 = 122",
+      "(75 - 23) * 7 -> 75 - 23: 15-3=12, 7-1-2=4 = 42"
+     ],
+     "carry": [
+      "50 + 8 * 9 -> 50 + 72: 0+2=2, 5+7+1=13 = 132",
+      "50 + 8 * 9 -> 50 + 72: 0+2=2, 5+7+1=13 = 132",
+      "50 + 8 * 9 -> 50 + 72: 0+2=2, 5+7+1=13 = 132"
+     ],
+     "copy": [
+      "39 * 64 - 29 -> 39 * 6 = 180 + 54 = 234",
+      "96 + 3 * 3 -> 9 + 6: 9+6=15 = 15",
+      "96 + 3 * 3 -> 9 + 3: 1+3=4, 9+1=10 = 104"
+     ],
+     "assembly": [
+      "45 * 2 -> 45 * 2 = 80 + 10: 0+0=0, 8+1=9 = 98",
+      "45 * 2 -> 45 * 2 = 80 + 10: 0+0=0, 8+1=9 = 98",
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 307"
+     ],
+     "difference": [
+      "72 * 85 - 44 -> 6120 - 44 = 5676",
+      "72 * 85 - 44 -> 6120 - 44 = 5676",
+      "72 * 85 - 44 -> 6120 - 44 = 5676"
+     ],
+     "sum": [
+      "72 * 85 - 44 -> 5760 + 360 = 6020",
+      "56 * 78 - 25 -> 56 * 70 = 3500 + 420 = 4920",
+      "56 * 78 - 25 -> 56 * 70 = 3500 + 420 = 4920"
+     ],
+     "format": [
+      "72 * 85 - 44 -> 72 * 80 = 5600",
+      "92 * 3 -> 92 * 3 = 270",
+      "(99 - 52) * 7 -> 99 - 52: 9-2=7, 9-5=4, 9-1=8 = 84"
+     ],
+     "plan": [
+      "10 * 85 - 92 -> 10 * 85 = 80 * 5 + 80 * 1",
+      "59 * 72 - 55 -> 59 * 72 = 50 * 70 + 50 * 2"
+     ],
+     "digit fact": [
+      "35 + 4 * 9 -> 35 + 36: 5+6=11, 3+3+1=5 = 51"
+     ]
+    }
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "fine": {
+     "carry": 255,
+     "difference": 67,
+     "borrow": 397,
+     "format": 143,
+     "assembly": 63,
+     "digit lookup": 65,
+     "product": 44,
+     "sum": 60,
+     "copy": 15,
+     "digit fact": 18,
+     "plan": 5
+    },
+    "coarse": {
+     "carry or borrow": 652,
+     "one-digit fact": 18,
+     "multiplication fact": 44,
+     "sum or difference without columns": 127,
+     "copying": 143,
+     "format or skipped step": 148
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 91,
+      "copying": 20
+     },
+     "a-b": {
+      "carry or borrow": 184,
+      "format or skipped step": 35
+     },
+     "a*d": {
+      "copying": 46,
+      "multiplication fact": 19,
+      "format or skipped step": 22,
+      "one-digit fact": 1,
+      "carry or borrow": 32
+     },
+     "a+d*d": {
+      "carry or borrow": 102,
+      "copying": 14,
+      "one-digit fact": 17,
+      "format or skipped step": 7
+     },
+     "(a-b)*d": {
+      "carry or borrow": 243,
+      "format or skipped step": 39,
+      "copying": 57,
+      "multiplication fact": 4
+     },
+     "a*b-c": {
+      "sum or difference without columns": 127,
+      "multiplication fact": 21,
+      "format or skipped step": 45,
+      "copying": 6
+     }
+    },
+    "examples": {
+     "carry": [
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "46 + 83 -> 46 + 83: 6+3=9, 4+8+1=13 = 139",
+      "46 + 83 -> 46 + 83: 6+3=9, 4+8+1=13 = 139"
+     ],
+     "difference": [
+      "72 * 85 - 44 -> 6120 - 44 = 5676",
+      "78 * 97 - 68 -> 7566 - 68 = 7508",
+      "78 * 97 - 68 -> 7566 - 68 = 7508"
+     ],
+     "borrow": [
+      "(65 - 19) * 9 -> 65 - 19: 5-9= -4 (no need to carry over), 6-1=5 = 54",
+      "(65 - 19) * 9 -> 65 - 19: 15-9=6, 6-1=5 = 56",
+      "(65 - 19) * 9 -> 65 - 19: 5-9= -4 (borrow from tens), 6-1=5 = 54"
+     ],
+     "format": [
+      "46 - 38 -> 46 - 38: 6-8= -2 (note: the result of subtraction is negative, so we write absolute value and minus sign instead), 4-3=1 = -1",
+      "46 - 38 -> 46 - 38: 6-8=(-8) = -2",
+      "84 - 57 -> 84 - 57: 4-7= -3 (no carry), 8-1-5=-3 = -3"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 307",
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 307",
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 307"
+     ],
+     "digit lookup": [
+      "47 + 77 -> 47 + 77: 7+7=14, 4+1=5 = 54",
+      "47 + 77 -> 47 + 77: 7+7=14, 4+14=18 = 184",
+      "47 + 77 -> 47 + 77: 7+7=14, 4+1+1=6 = 64"
+     ],
+     "product": [
+      "26 * 2 -> 26 * 2 = 40 + 4: 0+4=4 = 44",
+      "26 * 2 -> 26 * 2 = 40 + 4: 0+4=4 = 44",
+      "26 * 2 -> 26 * 2 = 40 + 4: 0+4=4 = 44"
+     ],
+     "sum": [
+      "57 * 79 - 22 -> 57 * 70 = 3500 + 490 = 4090",
+      "57 * 79 - 22 -> 57 * 70 = 3500 + 490 = 4090",
+      "57 * 79 - 22 -> 57 * 70 = 3500 + 490 = 4090"
+     ],
+     "copy": [
+      "81 + 9 * 9 -> 81 + 1: 1+1=2, 8+1=9 = 92",
+      "81 + 9 * 9 -> 81 + 1: 1+1=2 = 21",
+      "81 + 9 * 9 -> 81 + 1: 1+1=2 = 21"
+     ],
+     "digit fact": [
+      "36 * 8 -> 36 * 8 = 240 + 48: 0+8=8, 4+4=10 = 328",
+      "35 + 4 * 9 -> 35 + 36: 5+6=11, 3+3+1=5 = 51",
+      "35 + 4 * 9 -> 35 + 36: 5+6=11, 3+3+1=5 = 51"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5"
+     ]
+    }
+   }
+  },
+  "transitions_to": "GRPO 200"
+ },
+ "SFT on 25% of train": {
+  "stages": {
+   "SFT": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.815,
+    "pass_at_k": 0.9733333333333333,
+    "majority": 0.8744444444444444,
+    "never": 8.0,
+    "sometimes": 130.33333333333334,
+    "always": 161.66666666666666,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.7945833333333333,
+      "pass_at_k": 0.9766666666666667,
+      "majority": 0.86,
+      "never": 7,
+      "sometimes": 154,
+      "always": 139
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.8325,
+      "pass_at_k": 0.9733333333333334,
+      "majority": 0.8833333333333333,
+      "never": 8,
+      "sometimes": 121,
+      "always": 171
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.8179166666666666,
+      "pass_at_k": 0.97,
+      "majority": 0.88,
+      "never": 9,
+      "sometimes": 116,
+      "always": 175
+     }
+    ]
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.8347222222222221,
+    "pass_at_k": 0.9533333333333333,
+    "majority": 0.8711111111111111,
+    "never": 14.0,
+    "sometimes": 97.33333333333333,
+    "always": 188.66666666666666,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.835,
+      "pass_at_k": 0.9733333333333334,
+      "majority": 0.8766666666666667,
+      "never": 8,
+      "sometimes": 115,
+      "always": 177
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.8466666666666667,
+      "pass_at_k": 0.96,
+      "majority": 0.8866666666666667,
+      "never": 12,
+      "sometimes": 99,
+      "always": 189
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.8225,
+      "pass_at_k": 0.9266666666666666,
+      "majority": 0.85,
+      "never": 22,
+      "sometimes": 78,
+      "always": 200
+     }
+    ]
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9333333333333332,
+    "pass_at_k": 0.9788888888888888,
+    "majority": 0.9466666666666667,
+    "never": 6.333333333333333,
+    "sometimes": 33.666666666666664,
+    "always": 260.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9358333333333333,
+      "pass_at_k": 0.98,
+      "majority": 0.9533333333333334,
+      "never": 6,
+      "sometimes": 35,
+      "always": 259
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9345833333333333,
+      "pass_at_k": 0.9833333333333333,
+      "majority": 0.9533333333333334,
+      "never": 5,
+      "sometimes": 34,
+      "always": 261
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9295833333333333,
+      "pass_at_k": 0.9733333333333334,
+      "majority": 0.9333333333333333,
+      "never": 8,
+      "sometimes": 32,
+      "always": 260
+     }
+    ]
+   }
+  },
+  "transitions": {
+   "always->always": 473,
+   "sometimes->always": 301,
+   "sometimes->sometimes": 82,
+   "never->sometimes": 8,
+   "never->always": 6,
+   "sometimes->never": 8,
+   "never->never": 10,
+   "always->sometimes": 11,
+   "always->never": 1
+  },
+  "errors": {
+   "SFT": {
+    "seeds": 3,
+    "fine": {
+     "format": 171,
+     "product": 56,
+     "borrow": 519,
+     "carry": 273,
+     "digit lookup": 48,
+     "assembly": 78,
+     "difference": 96,
+     "sum": 75,
+     "digit fact": 3,
+     "copy": 6,
+     "final line": 1,
+     "plan": 6
+    },
+    "coarse": {
+     "carry or borrow": 792,
+     "one-digit fact": 3,
+     "multiplication fact": 56,
+     "sum or difference without columns": 171,
+     "copying": 133,
+     "format or skipped step": 177
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 145,
+      "copying": 27
+     },
+     "a-b": {
+      "carry or borrow": 241,
+      "copying": 11,
+      "format or skipped step": 53
+     },
+     "a*d": {
+      "format or skipped step": 11,
+      "multiplication fact": 15,
+      "carry or borrow": 21,
+      "copying": 51,
+      "one-digit fact": 1
+     },
+     "a+d*d": {
+      "carry or borrow": 100,
+      "copying": 10
+     },
+     "(a-b)*d": {
+      "carry or borrow": 285,
+      "copying": 28,
+      "format or skipped step": 39,
+      "multiplication fact": 15,
+      "one-digit fact": 2
+     },
+     "a*b-c": {
+      "sum or difference without columns": 171,
+      "format or skipped step": 74,
+      "multiplication fact": 26,
+      "copying": 6
+     }
+    },
+    "examples": {
+     "format": [
+      "17 * 9 -> 17 * 9 = 17 * 9: 7+9=16, 1+1+1=3 = 36",
+      "(75 - 57) * 5 -> 75 - 57: 5-7= -2",
+      "72 * 85 - 44 -> 72 * 80 = 5600"
+     ],
+     "product": [
+      "17 * 9 -> 17 * 9 = 100 + 63: 0+3=3, 0+6=6 = 1063",
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 30: 0+0=0, 5+3=8 = 80",
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 30: 0+0=0, 5+3=8 = 80"
+     ],
+     "borrow": [
+      "79 - 78 -> 79 - 78: 9-8=1, 7-1-7=1 = 11",
+      "(75 - 23) * 7 -> 75 - 23: 15-3=12, 7-1-2=4 = 42",
+      "(75 - 23) * 7 -> 75 - 23: 15-3=12, 7-1-2=4 = 42"
+     ],
+     "carry": [
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110"
+     ],
+     "digit lookup": [
+      "31 + 89 -> 31 + 89: 11+9=20, 3+8+2=13 = 130",
+      "28 - 18 -> 28 - 18: 8-6=2, 2-1=1 = 12",
+      "12 + 74 -> 12 + 74: 1+4=5, 1+7+1=9 = 95"
+     ],
+     "assembly": [
+      "(99 - 42) * 8 -> 57 * 8 = 400 + 56: 0+6=6, 0+5=5 = 4056",
+      "(65 - 19) * 9 -> 46 * 9 = 360 + 54: 0+4=4, 6+5=11, 3+1=4 = 411",
+      "(65 - 19) * 9 -> 46 * 9 = 360 + 54: 0+4=4, 6+5=11, 3+1=4 = 411"
+     ],
+     "difference": [
+      "72 * 85 - 44 -> 6120 - 44 = 5676",
+      "27 * 56 - 19 -> 1512 - 19 = 1503",
+      "27 * 56 - 19 -> 1512 - 19 = 1503"
+     ],
+     "sum": [
+      "72 * 85 - 44 -> 5760 + 360 = 6020",
+      "36 * 81 - 62 -> 2880 + 36 = 3906",
+      "57 * 79 - 22 -> 3990 + 513 = 4403"
+     ],
+     "digit fact": [
+      "(62 - 36) * 2 -> 62 - 36: 12-6=6, 6-1-3=3 = 36"
+     ],
+     "copy": [
+      "17 * 74 - 81 -> 2258 - 81 = 2177",
+      "17 * 74 - 81 -> 2258 - 81 = 2177",
+      "17 * 74 - 81 -> 258 - 81 = 177"
+     ],
+     "final line": [
+      "17 - 10 -> FINAL: 7 tokenizer"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ]
+    }
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "fine": {
+     "format": 188,
+     "product": 28,
+     "borrow": 450,
+     "carry": 203,
+     "difference": 85,
+     "sum": 98,
+     "assembly": 90,
+     "digit lookup": 31,
+     "copy": 3,
+     "digit fact": 8,
+     "plan": 6
+    },
+    "coarse": {
+     "carry or borrow": 653,
+     "one-digit fact": 8,
+     "multiplication fact": 28,
+     "sum or difference without columns": 183,
+     "copying": 124,
+     "format or skipped step": 194
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 89,
+      "copying": 15,
+      "one-digit fact": 3
+     },
+     "a-b": {
+      "carry or borrow": 205,
+      "format or skipped step": 80,
+      "copying": 6,
+      "one-digit fact": 2
+     },
+     "a*d": {
+      "format or skipped step": 5,
+      "multiplication fact": 3,
+      "carry or borrow": 27,
+      "copying": 53,
+      "one-digit fact": 2
+     },
+     "a+d*d": {
+      "carry or borrow": 71,
+      "copying": 14
+     },
+     "(a-b)*d": {
+      "carry or borrow": 261,
+      "multiplication fact": 8,
+      "copying": 34,
+      "format or skipped step": 57,
+      "one-digit fact": 1
+     },
+     "a*b-c": {
+      "sum or difference without columns": 183,
+      "multiplication fact": 17,
+      "format or skipped step": 52,
+      "copying": 2
+     }
+    },
+    "examples": {
+     "format": [
+      "17 * 9 -> 17 * 9 = 17 * 90: 0+0=0, 7+9=16 = 160",
+      "40 * 95 - 50 -> 40 * 5 = 200 + 20 = 220",
+      "84 - 57 -> 84 - 57: 4-7= -3, 8-5=-3 = -3"
+     ],
+     "product": [
+      "17 * 9 -> 17 * 9 = 100 + 63: 0+3=3, 0+6=6 = 163",
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 30: 0+0=0, 5+3=8 = 80",
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 30: 0+0=0, 5+3=8 = 80"
+     ],
+     "borrow": [
+      "79 - 78 -> 79 - 78: 9-8=1, 7-1-7=1 = 11",
+      "(75 - 23) * 7 -> 75 - 23: 15-3=12, 7-1-2=4 = 42",
+      "(75 - 23) * 7 -> 75 - 23: 15-3=12, 7-1-2=4 = 42"
+     ],
+     "carry": [
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110"
+     ],
+     "difference": [
+      "72 * 85 - 44 -> 6120 - 44 = 5676",
+      "72 * 85 - 44 -> 6120 - 44 = 5676",
+      "72 * 85 - 44 -> 6120 - 44 = 5676"
+     ],
+     "sum": [
+      "72 * 85 - 44 -> 5760 + 360 = 6020",
+      "36 * 81 - 62 -> 2880 + 36 = 3246",
+      "36 * 81 - 62 -> 2880 + 36 = 3046"
+     ],
+     "assembly": [
+      "(65 - 19) * 9 -> 46 * 9 = 360 + 54: 0+4=4, 6+5=11, 3+1=4 = 411",
+      "(65 - 19) * 9 -> 46 * 9 = 360 + 54: 0+4=4, 6+5=11, 3+1=4 = 411",
+      "(65 - 19) * 9 -> 46 * 9 = 360 + 54: 0+4=4, 6+5=11, 3+1=4 = 411"
+     ],
+     "digit lookup": [
+      "31 + 48 -> 31 + 48: 11+8=19, 3+4+1=8 = 89",
+      "(79 - 42) * 6 -> 79 - 42: 9-2=7, 7-1=6 = 67",
+      "(51 - 50) * 7 -> 51 - 50: 1-0=1, 5-1=4 = 41"
+     ],
+     "copy": [
+      "47 * 76 - 57 -> 2290 + 282 = 2572",
+      "81 + 9 * 9 -> 81 + 9: 1+9=10, 8+1=9 = 90"
+     ],
+     "digit fact": [
+      "81 - 34 -> 81 - 34: 11-4=7, 8-1-3=2 = 27"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5"
+     ]
+    }
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "fine": {
+     "borrow": 103,
+     "carry": 67,
+     "product": 7,
+     "difference": 97,
+     "sum": 52,
+     "assembly": 50,
+     "format": 88,
+     "digit lookup": 2,
+     "plan": 3,
+     "digit fact": 11
+    },
+    "coarse": {
+     "carry or borrow": 170,
+     "one-digit fact": 11,
+     "multiplication fact": 7,
+     "sum or difference without columns": 149,
+     "copying": 52,
+     "format or skipped step": 91
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 27,
+      "one-digit fact": 10
+     },
+     "a-b": {
+      "carry or borrow": 22,
+      "format or skipped step": 35
+     },
+     "a*d": {
+      "copying": 22,
+      "carry or borrow": 11
+     },
+     "a+d*d": {
+      "copying": 16,
+      "carry or borrow": 23
+     },
+     "(a-b)*d": {
+      "multiplication fact": 3,
+      "copying": 14,
+      "carry or borrow": 87,
+      "format or skipped step": 27,
+      "one-digit fact": 1
+     },
+     "a*b-c": {
+      "sum or difference without columns": 149,
+      "format or skipped step": 29,
+      "multiplication fact": 4
+     }
+    },
+    "examples": {
+     "borrow": [
+      "79 - 78 -> 79 - 78: 9-8=1, 7-1-7=1 = 11",
+      "84 - 13 -> 84 - 13: 14-3=11, 8-1-1=6 = 61",
+      "(65 - 33) * 5 -> 65 - 33: 15-3=12, 6-1-3=2 = 22"
+     ],
+     "carry": [
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "(65 - 19) * 9 -> 46 * 9 = 360 + 54: 0+4=4, 6+5=11 = 364",
+      "(65 - 19) * 9 -> 46 * 9 = 360 + 54: 0+4=4, 6+5=11 = 364"
+     ],
+     "product": [
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 30: 0+0=0, 5+3=8 = 80",
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 30: 0+0=0, 5+3=8 = 80",
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 30: 0+0=0, 5+3=8 = 80"
+     ],
+     "difference": [
+      "72 * 85 - 44 -> 6120 - 44 = 5676",
+      "78 * 97 - 68 -> 7566 - 68 = 7558",
+      "78 * 97 - 68 -> 7566 - 68 = 7508"
+     ],
+     "sum": [
+      "72 * 85 - 44 -> 5760 + 360 = 5120",
+      "72 * 85 - 44 -> 5760 + 360 = 6020",
+      "36 * 81 - 62 -> 2880 + 36 = 3046"
+     ],
+     "assembly": [
+      "(65 - 19) * 9 -> 46 * 9 = 360 + 54: 0+4=4, 6+5=11, 3+1=4 = 411",
+      "(65 - 19) * 9 -> 46 * 9 = 360 + 54: 0+4=4, 6+5=11, 3+1=4 = 411",
+      "(65 - 19) * 9 -> 46 * 9 = 360 + 54: 0+4=4, 6+5=11, 3+1=4 = 411"
+     ],
+     "format": [
+      "(86 - 29) * 8 -> 86 - 29: 6-9= -3, 8-2=6 = -3",
+      "(86 - 29) * 8 -> 86 - 29: 6-9= -3, 8-2=6 = -3",
+      "(86 - 29) * 8 -> 86 - 29: 6-9= -3 (not applicable), 8-2=6 = -3"
+     ],
+     "digit lookup": [
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 40: 0+0=0, 0+4=4 = 94",
+      "(75 - 57) * 5 -> 18 * 5 = 50 + 40: 0+0=0, 0+4=4 = 94"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5"
+     ],
+     "digit fact": [
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5+1=7 = 70 + 10: 0+0=0, 7+1=8 = 80",
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5+1=7 = 70 + 10: 0+0=0, 7+1=8 = 80",
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5+1=7 = 70 + 10: 0+0=0, 7+1=8 = 80"
+     ]
+    }
+   }
+  },
+  "transitions_to": "GRPO 200"
+ },
+ "SFT on 50% of train": {
+  "stages": {
+   "SFT": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.946388888888889,
+    "pass_at_k": 0.9955555555555556,
+    "majority": 0.9677777777777777,
+    "never": 1.3333333333333333,
+    "sometimes": 49.333333333333336,
+    "always": 249.33333333333334,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.95125,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.9766666666666667,
+      "never": 1,
+      "sometimes": 50,
+      "always": 249
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.925,
+      "pass_at_k": 0.99,
+      "majority": 0.9466666666666667,
+      "never": 3,
+      "sometimes": 58,
+      "always": 239
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9629166666666666,
+      "pass_at_k": 1.0,
+      "majority": 0.98,
+      "never": 0,
+      "sometimes": 40,
+      "always": 260
+     }
+    ]
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9575,
+    "pass_at_k": 0.9922222222222222,
+    "majority": 0.9766666666666666,
+    "never": 2.3333333333333335,
+    "sometimes": 38.0,
+    "always": 259.6666666666667,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9595833333333333,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.98,
+      "never": 1,
+      "sometimes": 44,
+      "always": 255
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.93875,
+      "pass_at_k": 0.9833333333333333,
+      "majority": 0.96,
+      "never": 5,
+      "sometimes": 46,
+      "always": 249
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9741666666666666,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.99,
+      "never": 1,
+      "sometimes": 24,
+      "always": 275
+     }
+    ]
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9755555555555556,
+    "pass_at_k": 0.9944444444444445,
+    "majority": 0.98,
+    "never": 1.6666666666666667,
+    "sometimes": 17.666666666666668,
+    "always": 280.6666666666667,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9741666666666666,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.98,
+      "never": 1,
+      "sometimes": 22,
+      "always": 277
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9654166666666667,
+      "pass_at_k": 0.9866666666666667,
+      "majority": 0.97,
+      "never": 4,
+      "sometimes": 19,
+      "always": 277
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9870833333333333,
+      "pass_at_k": 1.0,
+      "majority": 0.99,
+      "never": 0,
+      "sometimes": 12,
+      "always": 288
+     }
+    ]
+   }
+  },
+  "transitions": {
+   "always->always": 738,
+   "sometimes->always": 102,
+   "sometimes->sometimes": 42,
+   "always->sometimes": 10,
+   "sometimes->never": 4,
+   "never->always": 2,
+   "never->never": 1,
+   "never->sometimes": 1
+  },
+  "errors": {
+   "SFT": {
+    "seeds": 3,
+    "fine": {
+     "product": 28,
+     "carry": 55,
+     "digit fact": 5,
+     "sum": 124,
+     "format": 34,
+     "assembly": 33,
+     "difference": 56,
+     "digit lookup": 11,
+     "borrow": 36,
+     "copy": 3,
+     "plan": 1
+    },
+    "coarse": {
+     "carry or borrow": 91,
+     "one-digit fact": 5,
+     "multiplication fact": 28,
+     "sum or difference without columns": 180,
+     "copying": 47,
+     "format or skipped step": 35
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 17,
+      "one-digit fact": 3,
+      "copying": 1
+     },
+     "a-b": {
+      "copying": 7,
+      "carry or borrow": 11,
+      "one-digit fact": 2
+     },
+     "a*d": {
+      "multiplication fact": 3,
+      "format or skipped step": 1,
+      "copying": 10,
+      "carry or borrow": 20
+     },
+     "a+d*d": {
+      "carry or borrow": 14,
+      "format or skipped step": 1,
+      "copying": 8
+     },
+     "(a-b)*d": {
+      "copying": 18,
+      "format or skipped step": 13,
+      "carry or borrow": 29,
+      "multiplication fact": 2
+     },
+     "a*b-c": {
+      "sum or difference without columns": 180,
+      "format or skipped step": 20,
+      "multiplication fact": 23,
+      "copying": 3
+     }
+    },
+    "examples": {
+     "product": [
+      "17 * 9 -> 17 * 9 = 170 + 63: 0+3=3, 7+6=13 = 133",
+      "17 * 9 -> 17 * 9 = 100 + 63: 0+3=3, 0+6=6 = 163",
+      "79 * 97 - 43 -> 79 * 7 = 560 + 63 = 623"
+     ],
+     "carry": [
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110"
+     ],
+     "digit fact": [
+      "31 + 89 -> 31 + 89: 1+9=11, 3+8+1=12 = 121"
+     ],
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2596",
+      "39 * 64 - 29 -> 2340 + 156 = 2596",
+      "39 * 64 - 29 -> 2340 + 156 = 2596"
+     ],
+     "format": [
+      "92 * 3 -> 92 * 3 = 270",
+      "96 + 3 * 3 -> 96 + 9: 6+9=15",
+      "40 * 95 - 50 -> 40 * 5 = 200 + 0 = 200"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397",
+      "(84 - 11) * 4 -> 73 * 4 = 280 + 12: 0+2=2, 8+1=9 = 392",
+      "56 * 9 -> 56 * 9 = 450 + 54: 0+4=4, 5+5=10, 4+1=5 = 404"
+     ],
+     "difference": [
+      "27 * 56 - 19 -> 1512 - 19 = 1503",
+      "27 * 56 - 19 -> 1512 - 19 = 1503",
+      "27 * 56 - 19 -> 1512 - 19 = 1503"
+     ],
+     "digit lookup": [
+      "(75 - 54) * 2 -> 75 - 54: 9-4=5, 7-5=2 = 25",
+      "65 - 41 -> 65 - 41: 9-1=8, 6-4=2 = 28",
+      "(86 - 86) * 6 -> 86 - 86: 8-6=2 = 22"
+     ],
+     "borrow": [
+      "(86 - 29) * 8 -> 86 - 29: 6-9= -3, 8-2=6 = 63",
+      "(86 - 29) * 8 -> 86 - 29: 6-9= -3, 8-2=6 = 63",
+      "(62 - 13) * 7 -> 62 - 13: 2-3= -1, 6-1= 5 = 51"
+     ],
+     "copy": [
+      "17 * 74 - 81 -> 2258 - 81 = 2177"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5"
+     ]
+    }
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "fine": {
+     "product": 25,
+     "carry": 39,
+     "digit fact": 3,
+     "sum": 88,
+     "difference": 52,
+     "digit lookup": 11,
+     "borrow": 49,
+     "assembly": 13,
+     "format": 25,
+     "copy": 1
+    },
+    "coarse": {
+     "carry or borrow": 88,
+     "one-digit fact": 3,
+     "multiplication fact": 25,
+     "sum or difference without columns": 140,
+     "copying": 25,
+     "format or skipped step": 25
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 7,
+      "one-digit fact": 3
+     },
+     "a-b": {
+      "copying": 2,
+      "carry or borrow": 23,
+      "format or skipped step": 1
+     },
+     "a*d": {
+      "multiplication fact": 2,
+      "copying": 7,
+      "carry or borrow": 27
+     },
+     "a+d*d": {
+      "carry or borrow": 3
+     },
+     "(a-b)*d": {
+      "copying": 15,
+      "carry or borrow": 28,
+      "format or skipped step": 5,
+      "multiplication fact": 2
+     },
+     "a*b-c": {
+      "sum or difference without columns": 140,
+      "format or skipped step": 19,
+      "multiplication fact": 21,
+      "copying": 1
+     }
+    },
+    "examples": {
+     "product": [
+      "17 * 9 -> 17 * 9 = 100 + 63: 0+3=3, 0+6=6 = 163",
+      "(52 - 25) * 7 -> 27 * 7 = 140 + 42: 0+2=2, 4+4=8 = 182",
+      "56 * 6 -> 56 * 6 = 300 + 48: 0+8=8, 0+4=4 = 348"
+     ],
+     "carry": [
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "46 + 83 -> 46 + 83: 6+3=9, 4+8+1=13 = 139"
+     ],
+     "digit fact": [
+      "31 + 89 -> 31 + 89: 1+9=11, 3+8+1=12 = 121"
+     ],
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2596",
+      "39 * 64 - 29 -> 2340 + 156 = 2596",
+      "39 * 64 - 29 -> 2340 + 156 = 2596"
+     ],
+     "difference": [
+      "72 * 85 - 44 -> 6120 - 44 = 5676",
+      "27 * 56 - 19 -> 1512 - 19 = 1503",
+      "27 * 56 - 19 -> 1512 - 19 = 1503"
+     ],
+     "digit lookup": [
+      "(65 - 19) * 9 -> 65 - 19: 16-9=7, 6-1-1=4 = 47",
+      "(75 - 54) * 2 -> 75 - 54: 9-4=5, 7-5=2 = 25",
+      "(65 - 38) * 5 -> 65 - 38: 16-8=8, 6-1-3=2 = 28"
+     ],
+     "borrow": [
+      "(99 - 52) * 7 -> 99 - 52: 19-2=17, 9-1-5=3 = 37",
+      "(62 - 13) * 7 -> 62 - 13: 2-3= -1, 6-1=5 = 51",
+      "(62 - 13) * 7 -> 62 - 13: 2-3= -1, 6-1= 5 = 51"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397",
+      "(84 - 11) * 4 -> 73 * 4 = 280 + 12: 0+2=2, 8+1=9 = 392",
+      "56 * 9 -> 56 * 9 = 450 + 54: 0+4=4, 5+5=10, 4+1=5 = 404"
+     ],
+     "format": [
+      "40 * 95 - 50 -> 40 * 5 = 200 + 0 = 200",
+      "40 * 95 - 50 -> 40 * 5 = 200 + 0 = 200",
+      "35 * 66 - 69 -> 2310 - 69 = 2: 2310"
+     ],
+     "copy": [
+      "35 * 44 - 34 -> 1400 + 120 = 1520"
+     ]
+    }
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "fine": {
+     "sum": 49,
+     "format": 14,
+     "assembly": 11,
+     "digit lookup": 2,
+     "difference": 70,
+     "carry": 9,
+     "borrow": 5,
+     "product": 4,
+     "plan": 5,
+     "digit fact": 7
+    },
+    "coarse": {
+     "carry or borrow": 14,
+     "one-digit fact": 7,
+     "multiplication fact": 4,
+     "sum or difference without columns": 119,
+     "copying": 13,
+     "format or skipped step": 19
+    },
+    "by_template": {
+     "a+b": {
+      "copying": 2,
+      "one-digit fact": 7
+     },
+     "a-b": {
+      "format or skipped step": 3,
+      "carry or borrow": 1
+     },
+     "a*d": {
+      "format or skipped step": 1,
+      "copying": 11
+     },
+     "a+d*d": {
+      "carry or borrow": 9
+     },
+     "(a-b)*d": {
+      "format or skipped step": 3,
+      "carry or borrow": 4
+     },
+     "a*b-c": {
+      "sum or difference without columns": 119,
+      "format or skipped step": 12,
+      "multiplication fact": 4
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2596",
+      "39 * 64 - 29 -> 2340 + 156 = 2596",
+      "39 * 64 - 29 -> 2340 + 156 = 2596"
+     ],
+     "format": [
+      "92 * 3 -> 92 * 3 = 270",
+      "61 * 68 - 36 -> 61 * 60 = 3600",
+      "61 * 68 - 36 -> 61 * 60 = 3600"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397",
+      "56 * 9 -> 56 * 9 = 450 + 54: 0+4=4, 5+5=10, 4+1=5 = 404",
+      "56 * 9 -> 56 * 9 = 450 + 54: 0+4=4, 5+5=10, 4+1=5 = 404"
+     ],
+     "digit lookup": [
+      "47 + 77 -> 47 + 77: 7+7=14, 4+4+1=9 = 94",
+      "47 + 77 -> 47 + 77: 7+7=14, 4+4+1=9 = 94"
+     ],
+     "difference": [
+      "78 * 97 - 68 -> 7566 - 68 = 7598",
+      "78 * 97 - 68 -> 7566 - 68 = 7598",
+      "78 * 97 - 68 -> 7566 - 68 = 7508"
+     ],
+     "carry": [
+      "11 + 4 * 9 -> 11 + 36: 1+6=7 = 77",
+      "11 + 4 * 9 -> 11 + 36: 1+6=7 = 77",
+      "11 + 4 * 9 -> 11 + 36: 1+6=7 = 77"
+     ],
+     "borrow": [
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6= 2 = 2 - 1= 1 = 12"
+     ],
+     "product": [
+      "67 * 78 - 39 -> 67 * 70 = 4900 + 490 = 5390",
+      "47 * 70 - 90 -> 47 * 70 = 2800 + 630 = 3430",
+      "47 * 70 - 90 -> 47 * 70 = 2800 + 630 = 3430"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 5 + 15 * 5"
+     ],
+     "digit fact": [
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5+1=7 = 70 + 10: 0+0=0, 7+1=8 = 80",
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5+1=7 = 70+10: 0+0=0, 7+1=8 = 80",
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5+1=7 = 70 + 10: 0+0=0, 7+1=8 = 80"
+     ]
+    }
+   }
+  },
+  "transitions_to": "GRPO 200"
+ },
+ "positive advantages only": {
+  "stages": {
+   "SFT": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.977638888888889,
+    "pass_at_k": 0.9988888888888888,
+    "majority": 0.9866666666666667,
+    "never": 0.3333333333333333,
+    "sometimes": 20.666666666666668,
+    "always": 279.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9783333333333334,
+      "pass_at_k": 1.0,
+      "majority": 0.9833333333333333,
+      "never": 0,
+      "sometimes": 23,
+      "always": 277
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9733333333333334,
+      "pass_at_k": 1.0,
+      "majority": 0.9866666666666667,
+      "never": 0,
+      "sometimes": 24,
+      "always": 276
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.98125,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.99,
+      "never": 1,
+      "sometimes": 15,
+      "always": 284
+     }
+    ]
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9770833333333333,
+    "pass_at_k": 0.9955555555555556,
+    "majority": 0.9866666666666667,
+    "never": 1.3333333333333333,
+    "sometimes": 19.666666666666668,
+    "always": 279.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9775,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.9866666666666667,
+      "never": 1,
+      "sometimes": 19,
+      "always": 280
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9720833333333333,
+      "pass_at_k": 0.9933333333333333,
+      "majority": 0.9833333333333333,
+      "never": 2,
+      "sometimes": 25,
+      "always": 273
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9816666666666667,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.99,
+      "never": 1,
+      "sometimes": 15,
+      "always": 284
+     }
+    ]
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9784722222222223,
+    "pass_at_k": 0.9966666666666667,
+    "majority": 0.9866666666666667,
+    "never": 1.0,
+    "sometimes": 19.0,
+    "always": 280.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.985,
+      "pass_at_k": 1.0,
+      "majority": 0.9933333333333333,
+      "never": 0,
+      "sometimes": 19,
+      "always": 281
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9683333333333334,
+      "pass_at_k": 0.9933333333333333,
+      "majority": 0.9766666666666667,
+      "never": 2,
+      "sometimes": 23,
+      "always": 275
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9820833333333333,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.99,
+      "never": 1,
+      "sometimes": 15,
+      "always": 284
+     }
+    ]
+   }
+  },
+  "transitions": {
+   "always->always": 821,
+   "always->sometimes": 16,
+   "sometimes->sometimes": 40,
+   "sometimes->always": 19,
+   "sometimes->never": 3,
+   "never->sometimes": 1
+  },
+  "errors": {
+   "SFT": {
+    "seeds": 3,
+    "fine": {
+     "sum": 61,
+     "assembly": 7,
+     "difference": 63,
+     "carry": 5,
+     "borrow": 3,
+     "plan": 4,
+     "format": 16,
+     "digit fact": 1,
+     "product": 1
+    },
+    "coarse": {
+     "carry or borrow": 8,
+     "one-digit fact": 1,
+     "multiplication fact": 1,
+     "sum or difference without columns": 124,
+     "copying": 7,
+     "format or skipped step": 20
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 2,
+      "one-digit fact": 1,
+      "copying": 1
+     },
+     "a-b": {
+      "carry or borrow": 1
+     },
+     "a*d": {
+      "copying": 5,
+      "carry or borrow": 3
+     },
+     "a+d*d": {},
+     "(a-b)*d": {
+      "carry or borrow": 2,
+      "format or skipped step": 1,
+      "copying": 1
+     },
+     "a*b-c": {
+      "sum or difference without columns": 124,
+      "format or skipped step": 19,
+      "multiplication fact": 1
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397"
+     ],
+     "difference": [
+      "13 * 67 - 84 -> 871 - 84 = 887",
+      "27 * 56 - 19 -> 1512 - 19 = 1503",
+      "27 * 56 - 19 -> 1512 - 19 = 1503"
+     ],
+     "carry": [
+      "34 + 86 -> 34 + 86: 4+6=10, 3+8=11 = 110",
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5=6 = 60"
+     ],
+     "borrow": [
+      "76 - 37 -> 76 - 37: 6-7=1, 7-3=4 = 41",
+      "(62 - 13) * 7 -> 62 - 13: 2-3= -1, 6-1=5 = 51",
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6=2 = 21"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "format": [
+      "(81 - 62) * 2 -> 81 - 62: 1-2=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-("
+     ],
+     "digit fact": [
+      "52 + 86 -> 52 + 86: 2+6=12, 5+8+1=14 = 142"
+     ],
+     "product": [
+      "35 * 66 - 69 -> 35 * 60 = 1800 + 240 = 2040"
+     ]
+    }
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "fine": {
+     "sum": 53,
+     "assembly": 6,
+     "difference": 79,
+     "carry": 6,
+     "borrow": 4,
+     "plan": 2,
+     "format": 12,
+     "product": 2,
+     "final line": 1
+    },
+    "coarse": {
+     "carry or borrow": 10,
+     "one-digit fact": 0,
+     "multiplication fact": 2,
+     "sum or difference without columns": 132,
+     "copying": 7,
+     "format or skipped step": 14
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 2,
+      "copying": 1
+     },
+     "a-b": {
+      "carry or borrow": 2,
+      "format or skipped step": 1
+     },
+     "a*d": {
+      "copying": 4,
+      "carry or borrow": 3,
+      "multiplication fact": 1
+     },
+     "a+d*d": {},
+     "(a-b)*d": {
+      "copying": 1,
+      "carry or borrow": 3,
+      "format or skipped step": 1
+     },
+     "a*b-c": {
+      "sum or difference without columns": 132,
+      "format or skipped step": 12,
+      "multiplication fact": 1,
+      "copying": 1
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506"
+     ],
+     "assembly": [
+      "(99 - 42) * 8 -> 57 * 8 = 400 + 56: 0+6=6, 0+5=5 = 406",
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397"
+     ],
+     "difference": [
+      "18 * 75 - 86 -> 1350 - 86 = 364",
+      "13 * 67 - 84 -> 871 - 84 = 867",
+      "13 * 67 - 84 -> 871 - 84 = 887"
+     ],
+     "carry": [
+      "34 + 86 -> 34 + 86: 4+6=10, 3+8=11 = 110",
+      "56 * 9 -> 56 * 9 = 450 + 54: 0+4=4, 5+5=10 = 404",
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5=6 = 60"
+     ],
+     "borrow": [
+      "76 - 37 -> 76 - 37: 6-7=1, 7-3=4 = 41",
+      "(62 - 13) * 7 -> 62 - 13: 2-3= -1, 6-1=5 = 51",
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6=2 = 21"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "format": [
+      "(81 - 62) * 2 -> 81 - 62: 1-2=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-("
+     ],
+     "product": [
+      "47 * 3 -> 47 * 3 = 140 + 21: 0+1=1, 4+2=6 = 161"
+     ],
+     "final line": [
+      "47 * 70 - 90 -> Final result: 3200"
+     ]
+    }
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "fine": {
+     "carry": 21,
+     "sum": 62,
+     "difference": 50,
+     "assembly": 8,
+     "format": 8,
+     "borrow": 2,
+     "plan": 2,
+     "product": 1,
+     "final line": 1
+    },
+    "coarse": {
+     "carry or borrow": 23,
+     "one-digit fact": 0,
+     "multiplication fact": 1,
+     "sum or difference without columns": 112,
+     "copying": 9,
+     "format or skipped step": 10
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 3,
+      "copying": 3
+     },
+     "a-b": {
+      "format or skipped step": 1
+     },
+     "a*d": {
+      "copying": 5,
+      "carry or borrow": 17
+     },
+     "a+d*d": {},
+     "(a-b)*d": {
+      "carry or borrow": 3,
+      "format or skipped step": 1
+     },
+     "a*b-c": {
+      "sum or difference without columns": 112,
+      "format or skipped step": 8,
+      "multiplication fact": 1,
+      "copying": 1
+     }
+    },
+    "examples": {
+     "carry": [
+      "31 + 89 -> 31 + 89: 1+9=10, 3+8=11 = 110",
+      "34 + 86 -> 34 + 86: 4+6=10, 3+8=11 = 110",
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5=6 = 60"
+     ],
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506"
+     ],
+     "difference": [
+      "72 * 85 - 44 -> 6120 - 44 = 5676",
+      "18 * 75 - 86 -> 1350 - 86 = 364",
+      "78 * 97 - 68 -> 7566 - 68 = 7508"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397"
+     ],
+     "format": [
+      "21 * 62 - 88 -> 21 * 2 = 40 + 2=42",
+      "(81 - 62) * 2 -> 81 - 62: 1-2=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-("
+     ],
+     "borrow": [
+      "(62 - 13) * 7 -> 62 - 13: 2-3= -1, 6-1=5 = 51",
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6=2 = 2 - 1=1 = 12"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "product": [
+      "35 * 66 - 69 -> 35 * 60 = 1800 + 210 = 2010"
+     ],
+     "final line": [
+      "47 * 70 - 90 -> Final result: 3200"
+     ]
+    }
+   }
+  },
+  "transitions_to": "GRPO 200"
+ },
+ "negative advantages only": {
+  "stages": {
+   "SFT": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.977638888888889,
+    "pass_at_k": 0.9988888888888888,
+    "majority": 0.9866666666666667,
+    "never": 0.3333333333333333,
+    "sometimes": 20.666666666666668,
+    "always": 279.0,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9783333333333334,
+      "pass_at_k": 1.0,
+      "majority": 0.9833333333333333,
+      "never": 0,
+      "sometimes": 23,
+      "always": 277
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9733333333333334,
+      "pass_at_k": 1.0,
+      "majority": 0.9866666666666667,
+      "never": 0,
+      "sometimes": 24,
+      "always": 276
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.98125,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.99,
+      "never": 1,
+      "sometimes": 15,
+      "always": 284
+     }
+    ]
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9794444444444445,
+    "pass_at_k": 0.9966666666666667,
+    "majority": 0.9888888888888889,
+    "never": 1.0,
+    "sometimes": 17.666666666666668,
+    "always": 281.3333333333333,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9791666666666666,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.9866666666666667,
+      "never": 1,
+      "sometimes": 16,
+      "always": 283
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9775,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.9933333333333333,
+      "never": 1,
+      "sometimes": 22,
+      "always": 277
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9816666666666667,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.9866666666666667,
+      "never": 1,
+      "sometimes": 15,
+      "always": 284
+     }
+    ]
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "k": 8.0,
+    "sampled_accuracy": 0.9855555555555556,
+    "pass_at_k": 0.9988888888888888,
+    "majority": 0.9899999999999999,
+    "never": 0.3333333333333333,
+    "sometimes": 11.0,
+    "always": 288.6666666666667,
+    "per_seed": [
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9925,
+      "pass_at_k": 1.0,
+      "majority": 0.9966666666666667,
+      "never": 0,
+      "sometimes": 6,
+      "always": 294
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9783333333333334,
+      "pass_at_k": 1.0,
+      "majority": 0.9833333333333333,
+      "never": 0,
+      "sometimes": 16,
+      "always": 284
+     },
+     {
+      "k": 8,
+      "sampled_accuracy": 0.9858333333333333,
+      "pass_at_k": 0.9966666666666667,
+      "majority": 0.99,
+      "never": 1,
+      "sometimes": 11,
+      "always": 288
+     }
+    ]
+   }
+  },
+  "transitions": {
+   "always->always": 828,
+   "sometimes->sometimes": 24,
+   "sometimes->always": 38,
+   "always->sometimes": 8,
+   "never->sometimes": 1,
+   "always->never": 1
+  },
+  "errors": {
+   "SFT": {
+    "seeds": 3,
+    "fine": {
+     "sum": 61,
+     "assembly": 7,
+     "difference": 63,
+     "carry": 5,
+     "borrow": 3,
+     "plan": 4,
+     "format": 16,
+     "digit fact": 1,
+     "product": 1
+    },
+    "coarse": {
+     "carry or borrow": 8,
+     "one-digit fact": 1,
+     "multiplication fact": 1,
+     "sum or difference without columns": 124,
+     "copying": 7,
+     "format or skipped step": 20
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 2,
+      "one-digit fact": 1,
+      "copying": 1
+     },
+     "a-b": {
+      "carry or borrow": 1
+     },
+     "a*d": {
+      "copying": 5,
+      "carry or borrow": 3
+     },
+     "a+d*d": {},
+     "(a-b)*d": {
+      "carry or borrow": 2,
+      "format or skipped step": 1,
+      "copying": 1
+     },
+     "a*b-c": {
+      "sum or difference without columns": 124,
+      "format or skipped step": 19,
+      "multiplication fact": 1
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397"
+     ],
+     "difference": [
+      "13 * 67 - 84 -> 871 - 84 = 887",
+      "27 * 56 - 19 -> 1512 - 19 = 1503",
+      "27 * 56 - 19 -> 1512 - 19 = 1503"
+     ],
+     "carry": [
+      "34 + 86 -> 34 + 86: 4+6=10, 3+8=11 = 110",
+      "12 + 58 -> 12 + 58: 2+8=10, 1+5=6 = 60"
+     ],
+     "borrow": [
+      "76 - 37 -> 76 - 37: 6-7=1, 7-3=4 = 41",
+      "(62 - 13) * 7 -> 62 - 13: 2-3= -1, 6-1=5 = 51",
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6=2 = 21"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "format": [
+      "(81 - 62) * 2 -> 81 - 62: 1-2=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-("
+     ],
+     "digit fact": [
+      "52 + 86 -> 52 + 86: 2+6=12, 5+8+1=14 = 142"
+     ],
+     "product": [
+      "35 * 66 - 69 -> 35 * 60 = 1800 + 240 = 2040"
+     ]
+    }
+   },
+   "GRPO 25": {
+    "seeds": 3,
+    "fine": {
+     "sum": 54,
+     "assembly": 7,
+     "difference": 62,
+     "carry": 4,
+     "product": 2,
+     "borrow": 1,
+     "format": 16,
+     "digit fact": 1,
+     "plan": 1
+    },
+    "coarse": {
+     "carry or borrow": 5,
+     "one-digit fact": 1,
+     "multiplication fact": 2,
+     "sum or difference without columns": 116,
+     "copying": 7,
+     "format or skipped step": 17
+    },
+    "by_template": {
+     "a+b": {
+      "carry or borrow": 1,
+      "one-digit fact": 1,
+      "copying": 1
+     },
+     "a-b": {},
+     "a*d": {
+      "copying": 5,
+      "carry or borrow": 3
+     },
+     "a+d*d": {},
+     "(a-b)*d": {
+      "copying": 1,
+      "carry or borrow": 1,
+      "format or skipped step": 1
+     },
+     "a*b-c": {
+      "sum or difference without columns": 116,
+      "multiplication fact": 2,
+      "format or skipped step": 16
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506"
+     ],
+     "assembly": [
+      "(99 - 42) * 8 -> 57 * 8 = 400 + 56: 0+6=6, 0+5=5 = 406",
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397"
+     ],
+     "difference": [
+      "13 * 67 - 84 -> 871 - 84 = 867",
+      "13 * 67 - 84 -> 871 - 84 = 887",
+      "13 * 67 - 84 -> 871 - 84 = 867"
+     ],
+     "carry": [
+      "34 + 86 -> 34 + 86: 4+6=10, 3+8=11 = 110"
+     ],
+     "product": [
+      "49 * 50 - 73 -> 49 * 50 = 2000 + 400 = 2400"
+     ],
+     "borrow": [
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6=2 = 2 - 1=1 = 12"
+     ],
+     "format": [
+      "(81 - 62) * 2 -> 81 - 62: 1-2=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-(2-2)=-("
+     ],
+     "digit fact": [
+      "52 + 86 -> 52 + 86: 2+6=12, 5+8+1=14 = 142"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ]
+    }
+   },
+   "GRPO 200": {
+    "seeds": 3,
+    "fine": {
+     "sum": 35,
+     "difference": 52,
+     "borrow": 3,
+     "assembly": 4,
+     "product": 1,
+     "digit fact": 1,
+     "plan": 2,
+     "format": 3,
+     "carry": 2,
+     "final line": 1
+    },
+    "coarse": {
+     "carry or borrow": 5,
+     "one-digit fact": 1,
+     "multiplication fact": 1,
+     "sum or difference without columns": 87,
+     "copying": 5,
+     "format or skipped step": 5
+    },
+    "by_template": {
+     "a+b": {
+      "copying": 1
+     },
+     "a-b": {
+      "one-digit fact": 1
+     },
+     "a*d": {
+      "copying": 3,
+      "carry or borrow": 2
+     },
+     "a+d*d": {},
+     "(a-b)*d": {
+      "carry or borrow": 3
+     },
+     "a*b-c": {
+      "sum or difference without columns": 87,
+      "multiplication fact": 1,
+      "format or skipped step": 5,
+      "copying": 1
+     }
+    },
+    "examples": {
+     "sum": [
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2506",
+      "39 * 64 - 29 -> 2340 + 156 = 2596"
+     ],
+     "difference": [
+      "78 * 97 - 68 -> 7566 - 68 = 7508",
+      "78 * 97 - 68 -> 7566 - 68 = 7508",
+      "78 * 97 - 68 -> 7566 - 68 = 7508"
+     ],
+     "borrow": [
+      "(81 - 62) * 2 -> 81 - 62: 1-2= -1, 8-6=2 = 2 - 1=1 = 12",
+      "(81 - 62) * 2 -> 81 - 62: 1-2= \"-2\", 8-6=2 = 2 \"-2\" = 2"
+     ],
+     "assembly": [
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397",
+      "33 * 9 -> 33 * 9 = 270 + 27: 0+7=7, 7+2=9 = 397",
+      "57 + 69 -> 57 + 69: 7+9=16, 5+6+1=12 = 121"
+     ],
+     "product": [
+      "36 * 82 - 50 -> 36 * 2 = 6 + 12 = 18"
+     ],
+     "digit fact": [
+      "61 - 18 -> 61 - 18: 11-8=3, 6-1-1=2 = 23"
+     ],
+     "plan": [
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5",
+      "15 * 15 - 63 -> 15 * 15 = 15 * 50 + 15 * 5"
+     ],
+     "format": [
+      "40 * 95 - 50 -> 40 * 5 = 200 + 0 = 200",
+      "40 * 95 - 50 -> 40 * 5 = 200 + 0 = 200",
+      "40 * 95 - 50 -> 40 * 5 = 200 + 0 = 200"
+     ],
+     "carry": [
+      "56 * 9 -> 56 * 9 = 450 + 54: 0+4=4, 5+5=10 = 404",
+      "56 * 9 -> 56 * 9 = 450 + 54: 0+4=4, 5+5=10 = 404"
+     ],
+     "final line": [
+      "47 * 70 - 90 -> Final result: 3200"
+     ]
+    }
+   }
+  },
+  "transitions_to": "GRPO 200"
+ }
+}

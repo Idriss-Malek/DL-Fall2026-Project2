@@ -1,0 +1,24 @@
+# Stage 1: GRPO from the SFT adapter, as for the submitted model.
+#   python scripts/train_grpo.py --config configs/grpo.yaml
+output: runs/grpo
+init_adapter: runs/sft/adapter
+prompt: cases_examples
+reward: starter              # 1 correct / 0.1 valid but wrong / 0 invalid FINAL line
+train_split: train
+steps: 200
+lr: 1.0e-5
+lr_scheduler: constant_with_warmup
+warmup_steps: 10
+num_generations: 16          # group size G
+prompts_per_step: 8          # 128 sampled answers per optimizer step
+micro_batch: 64
+temperature: 1.0
+max_completion_length: 128
+beta: 0.0                    # no KL penalty
+loss_type: bnpo              # mean over all answer tokens of a micro-batch
+epsilon: 0.2
+epsilon_high: 0.28           # asymmetric clip range of DAPO
+scale_rewards: 1             # divide advantages by the group's standard deviation
+eval_every: 25               # greedy validation accuracy and a checkpoint every 25 steps
+eval_splits: [validation]
+seed: 42

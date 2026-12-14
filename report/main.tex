@@ -1,0 +1,684 @@
+%%%%%%%% NYU Deep Learning, Fall 2026, Project 2 report (ICML 2026 style, preprint mode) %%%%%%%%
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main   (or upload the folder to Overleaf)
+% Limit: 8 pages including figures, tables and references.
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2026}
+
+% icml2026.sty loads the Times/Helvetica/Courier fonts of the times package, which XeTeX (used by
+% tectonic) cannot load; use their TeX Gyre clones there. pdfLaTeX (e.g. Overleaf) skips this block.
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\newcommand{\abc}{\texttt{a*b-c}}
+\newcommand{\amd}{\texttt{(a-b)*d}}
+
+\icmltitlerunning{Teaching Qwen2.5-0.5B Integer Arithmetic with LoRA, SFT and GRPO}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Traces First, Rewards Second: Teaching Qwen2.5-0.5B Integer Arithmetic\\
+    with LoRA, Supervised Warm Starts and GRPO}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Idriss Malek (im2868)}{nyu}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{nyu}{New York University}
+  \icmlcorrespondingauthor{Idriss Malek}{im2868@nyu.edu}
+
+  \icmlkeywords{GRPO, LoRA, reinforcement learning with verifiable rewards, arithmetic reasoning}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+We adapt Qwen2.5-0.5B-Instruct to integer arithmetic with at most one million trainable LoRA
+parameters, using GRPO after a supervised warm start. On the 300 validation questions, the frozen
+model scores 46.0\% and the supplied GRPO baseline 45.3\%. Our final model scores 99.7\% (100\%
+easy, 100\% medium, 99\% hard) with a 964,608-parameter adapter trained in about 66 minutes on one NVIDIA L40S. On
+Kaggle it scores 100\% on the private test set, ranking second on the final leaderboard, and 98.9\%
+on the public test set. Almost all of the gain comes from a few minutes of
+supervised fine-tuning (SFT) on step-by-step solutions that a Python script writes for each training
+question; GRPO then removes almost half of the remaining sampled errors. Controlled comparisons over
+three seeds show that a poor solution format or adapter placement costs up
+to three points. Adapter size hardly matters, and none of the LoRA variants (DoRA, LoRA-FA, VeRA,
+(IA)$^3$) or GRPO variants (loss normalization, reward, step-level credit, sample reuse, GSPO) that
+we tried measurably improves on our recipe. After SFT the model already solves almost every question
+in some sample, so GRPO mostly makes rare successes reliable; its gain comes from pushing down the
+rare wrong answers, and it fixes errors only in the steps that the solutions write out. With a
+weaker SFT model (10\% of the data) GRPO adds 19 points, but it never catches up with more SFT data.
+Code: \url{https://github.com/Idriss-Malek/DL-Fall2026-Project2}.
+\end{abstract}
+
+% ------------------------------------------------------------------------------------------------
+\section{Overview}
+\label{sec:overview}
+
+The task is to obtain the highest test accuracy on synthetic integer arithmetic with
+Qwen2.5-0.5B-Instruct~\citep{qwen2025qwen25}, under three constraints: at most $10^6$ trainable
+parameters, adapted with LoRA~\citep{hu2022lora}; training with GRPO~\citep{shao2024deepseekmath},
+optionally after an SFT warm start; and one greedy completion of at most 128 tokens per question,
+ending with a line \texttt{FINAL: <integer>}, with a fixed prompt and no tools at inference.
+
+We worked in three phases. First, we found that GRPO alone saturates at 94--95\% because the model
+multiplies two-digit numbers in one step and gets the hardest template, \abc{}, right only
+65--70\% of the time. Second, we taught the procedure with SFT on solutions that a script writes
+from the training labels, and searched over solution formats; this is where accuracy jumped to
+98--99\%. Third, we studied what GRPO can still add after SFT, when almost every group of samples
+is entirely correct. Our main findings:
+\begin{itemize}
+  \setlength{\itemsep}{1pt}
+  \item SFT alone reaches 98.3\% (98.4\% over three seeds). 200 GRPO steps add about 0.5 points on
+  average, and a second GRPO stage at temperature 1.4 brings the submitted model to 99.7\%
+  (\cref{tab:main}). After a weaker SFT, GRPO adds much more, but 200 GRPO steps are worth less
+  than doubling the SFT data (\cref{fig:scaling}).
+  \item An extra step in the last subtraction of the solutions costs three points, the starter's rank 8 on
+  query and value only costs six points of sampled error at the same size as rank 1 everywhere,
+  and adapters on the last 12 layers only cost two (\cref{tab:traces,tab:lora}). Among reasonable formats, layouts, LoRA variants and GRPO variants,
+  no difference is significant, and rank-1 attention adapters alone (135k parameters) are enough.
+  \item After SFT, GRPO mostly turns sometimes-correct questions into always-correct ones. Its gain
+  comes from the negative advantages, and it removes slips in the steps that the solutions write
+  out but not in the multi-digit additions and subtractions that they leave implicit
+  (\cref{sec:analysis}).
+\end{itemize}
+
+% ------------------------------------------------------------------------------------------------
+\begin{table*}[t]
+  \caption{Validation accuracy (\%) by difficulty, LoRA parameters and training time on one NVIDIA L40S.
+  The supplied baseline is the
+  starter script (rank 8 on q and v, $G=4$, 64 new tokens, KL 0.02, 150 steps). ``Steps prompt'' asks
+  for one line per operation; ``our prompt'' is the six-example prompt of \cref{sec:traces}.}
+  \label{tab:main}
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Model & LoRA parameters & All & Easy & Medium & Hard & Training time \\
+    \midrule
+    Frozen base model, starter prompt & 0 & 46.0 & 96 & 39 & 3 & \\
+    Frozen base model, steps prompt & 0 & 67.3 & 80 & 39 & 83 & \\
+    Frozen base model, our prompt & 0 & 3.7 & 2 & 0 & 9 & \\
+    Supplied GRPO baseline & 540,672 & 45.3 & 96 & 38 & 2 & 2 min \\
+    GRPO only, steps prompt, 300 steps & 964,608 & 94.0 & 99 & 100 & 83 & 15 min \\
+    \midrule
+    SFT only (hybrid traces, our prompt) & 964,608 & 98.3 & 100 & 100 & 95 & 4 min \\
+    SFT + GRPO, 200 steps & 964,608 & 99.3 & 100 & 100 & 98 & 49 min \\
+    \textbf{Final: + GRPO at $T=1.4$, 75 steps} & 964,608 & \textbf{99.7} & 100 & 100 & 99 & 66 min \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\section{Task, rules and evaluation}
+\label{sec:task}
+
+\textbf{Data.} There are 1,800 training, 300 validation and 600 test questions in six templates,
+balanced by difficulty: \emph{easy} \texttt{a+b}, \texttt{a-b}; \emph{medium} \texttt{a*d},
+\texttt{a+d*d}; \emph{hard} \amd{}, \abc{} (\texttt{a}, \texttt{b}, \texttt{c} two-digit,
+\texttt{d} one-digit). The validation set has 50 questions per template.
+
+\textbf{What we train on.} All training uses only \texttt{train.csv}. The SFT targets are
+step-by-step solutions written by a Python script from the training questions and their labels
+(\cref{sec:traces}). The system prompt of our final model contains one worked training example per
+template; \cref{tab:traces} also reports a variant whose prompt contains only the example from the
+project handout.
+No validation or test question was used for training or in the prompt.
+
+\textbf{Metrics.} \emph{Validation accuracy} is greedy accuracy with the official parser, overall
+and by difficulty, computed over 3 seeds. Because greedy accuracy near 99\% is too coarse,
+we also report the \emph{sampled error}: the share of wrong answers among 8 samples at $T=1$ for each
+validation question. Finally, the \emph{signal} is the share of GRPO groups whose
+rewards are not all equal; only those groups produce a gradient.
+
+% ------------------------------------------------------------------------------------------------
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/training_curves.pdf}
+  \vskip -0.1in
+  \caption{GRPO training curves (10-step trailing means). (a) Training reward: from the base model
+  (blue) the reward rises from 0.45 to about 0.93 in 30 steps and then plateaus; after SFT (orange)
+  it starts at 0.97. The final model continues from step 200 at $T=1.4$ (green); the dashed line
+  marks the submitted checkpoint. (b) Share of groups whose rewards are not all equal, the only
+  groups with a gradient. After SFT it falls below 5\% within 25 steps at $T=1.0$; raising the
+  temperature to 1.4 brings it back to 20--30\%.}
+  \label{fig:curves}
+\end{figure*}
+
+\section{Method}
+\label{sec:method}
+
+\subsection{LoRA configuration}
+
+LoRA freezes each adapted matrix $W\in\mathbb{R}^{d_\text{out}\times d_\text{in}}$ and learns
+$W + \frac{\alpha}{r}BA$ with $A\in\mathbb{R}^{r\times d_\text{in}}$ and
+$B\in\mathbb{R}^{d_\text{out}\times r}$, adding $r(d_\text{in}+d_\text{out})$ parameters. The model
+has 24 layers with hidden size 896, key/value size 128 and MLP size 4,864. Our layout uses rank 1
+on the four attention projections (q, k, v, o: 5,632 parameters per layer) and rank 2 on the three
+MLP projections (gate, up, down: 34,560 per layer), with $\alpha=32$: 964,608 parameters in total,
+96\% of the budget. We spread a small rank over every projection type, expecting arithmetic to
+need both attention (to fetch digits) and MLP capacity (to store digit facts); \cref{tab:lora}
+shows that size hardly matters but adapting the early layers does.
+
+\subsection{SFT on script-built solutions}
+\label{sec:traces}
+
+For every training question, a script writes a solution in a fixed format ending with the
+\texttt{FINAL} line (the \emph{trace}). We compared seven formats, which differ in how much of the
+computation is spelled out:
+\begin{itemize}
+  \setlength{\itemsep}{1pt}
+  \item \textbf{mul}: one-digit multiplications are split by place value (\texttt{33 * 50 = 1500 +
+  150 = 1650}); additions and subtractions are written in one step.
+  \item \textbf{column}: every addition and subtraction is also worked column by column, right to
+  left (\texttt{1650 - 83: 10-3 14-8 5-0 = 1567}); \textbf{column labelled} also states each digit.
+  \item \textbf{mul\_sub}, \textbf{mul\_sub\_add}, \textbf{mul\_round}: the final subtraction of
+  \abc{} is written in two steps, tens then ones (\texttt{5148 - 26 = 5128 - 6 = 5122}) or via the
+  round hundred (\texttt{5148 - 26 = 5100 + 22 = 5122}).
+  \item \textbf{hybrid} (ours): the five short templates spell out every column with its digits
+  (\texttt{75 - 23: 5-3=2, 7-2=5 = 52}); \abc{} splits $b$ into tens and ones, computes both
+  partial products by place value, adds them and subtracts $c$ (\cref{tab:examples}).
+\end{itemize}
+SFT trains only on the trace tokens (the prompt is masked), for 3 epochs over the 1,800 questions
+with AdamW, learning rate $3\times10^{-4}$, batch 32, 5\% warm-up and
+cosine decay. Writing out intermediate steps follows chain-of-thought and scratchpad
+work~\citep{wei2022chain,nye2021scratchpad}; \citet{lee2024teaching} found that the format of such
+steps strongly affects how well small transformers learn arithmetic, which matches our results.
+
+\textbf{Prompt.} The system prompt lists the six forms of question, the rules of the format, and
+one solved training question per form (632 tokens). The same prompt is used for SFT, GRPO and
+inference. On its own this prompt does not help the frozen model, which scores 3.7\% with it
+(\cref{tab:main}): it needs training to follow the format.
+
+\subsection{GRPO}
+\label{sec:grpo}
+
+We use TRL's \texttt{GRPOTrainer}~\citep{vonwerra2020trl} with PEFT~\citep{mangrulkar2022peft}.
+For each question $x$ the policy samples $G$ answers; each gets the starter reward $R_i$ (1 if the
+parsed answer is correct, 0.1 if a valid but wrong \texttt{FINAL} line is present, 0 otherwise) and
+the advantage $\hat A_i=(R_i-\bar R)/s_R$, where $\bar R$ and $s_R$ are the group's mean and standard
+deviation. Every token of answer $i$ receives $\hat A_i$ in a clipped surrogate
+objective~\citep{schulman2017ppo} with the asymmetric range $[1-0.2,\,1+0.28]$ of DAPO.
+\citet{zhang2025survey} review GRPO and the variants we use or test (DAPO, Dr.~GRPO, GSPO).
+Since we take one gradient step per batch of samples, the probability ratio is exactly 1 when the
+gradient is computed, clipping never activates, and the update is a policy gradient with the group
+mean as baseline. A group whose answers all have the same reward gets zero advantage and contributes
+nothing; after SFT this is the common case. We use no KL penalty ($\beta=0$): with LoRA, TRL's
+reference policy is the base model with the adapters switched off, so a KL term pulls back towards
+the model that scored 46\%.
+
+TRL averages the per-token terms in one of three ways (\cref{sec:loss}): \texttt{grpo} averages
+each answer's tokens, then the answers; \texttt{bnpo} averages all tokens of a micro-batch; and
+\texttt{dr\_grpo} divides the sum by (number of answers $\times$ 128), as in Dr.~GRPO, which also
+drops the division by $s_R$.
+
+\textbf{Recipe.} Stage 1 runs 200 steps from the SFT adapter with $G=16$, 8 questions per step
+(128 answers), learning rate $10^{-5}$ (constant after 10 warm-up steps), $T=1.0$, at most 128 new
+tokens and the \texttt{bnpo} loss. Stage 2 continues from the step-200 adapter at $T=1.4$ with
+another seed, everything else unchanged, which raises the share of informative groups from about
+2\% to 20\% (\cref{fig:curves}b). We submitted the stage-2 checkpoint at step 75, the first to reach
+99.7\% validation accuracy; its test predictions are identical to those of the checkpoints at steps
+100, 200, 300 and 400.
+
+\textbf{Compute.} Every run used a single NVIDIA L40S (48\,GB). For the final model, SFT takes 4.2
+minutes, stage 1 takes 44.7 minutes and the 75 steps of stage 2 take about 17 minutes: about 66
+minutes in total, with a peak of 19.6\,GiB of GPU memory. Stage 1 is slow because the prompt is long
+(632 tokens) and GRPO generates 128 answers per step.
+
+% ------------------------------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+
+\subsection{Main comparison}
+
+\Cref{tab:main} compares the frozen model, the supplied baseline and our stages. The frozen model
+already solves easy questions with the starter prompt but almost never the hard ones, and the
+supplied baseline does not change that: its answers are a bare \texttt{FINAL} line with no working
+(\cref{tab:examples}). Asking for one line per operation (``steps prompt'') lifts the frozen model to
+67\%, and GRPO with that prompt reaches 94\%, but \abc{} stays at 66\%. SFT on hybrid traces reaches
+98.3\%, and GRPO brings the model to 99.3\% after 200 steps and 99.7\% after the $T=1.4$ stage. In sampled error, GRPO alone ends at
+5.8\% after 200 steps, while after SFT the two GRPO stages lower it from 2.24 to 1.22\% on average
+over three seeds. The final model misses a single validation question. On Kaggle it answers all 420 questions of the private
+leaderboard (70\% of the test set) correctly, which ranks second, and scores 98.9\% (178 of 180) on
+the public leaderboard.
+
+\Cref{fig:curves}a is the training reward. GRPO from the base model mainly learns the answer format
+and the short templates in the first 30 steps; it never learns to multiply two-digit numbers. After
+SFT the reward is close to 1 from the start, and \cref{fig:curves}b shows why GRPO then has little
+to work with: within 25 steps at $T=1.0$, fewer than one group in twenty has mixed rewards.
+
+\subsection{Controlled variations}
+
+\begin{table}[t]
+  \caption{Trace format and prompt examples (SFT, then 200 GRPO steps). ``Handout''
+  = the prompt shows only the handout example; ``six'' = one training example per template. Sampled
+  error after GRPO.}
+  \label{tab:traces}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{adjustbox}{max width=\columnwidth}
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    Format & Examples & SFT & +GRPO & \abc{} & Samp. \\
+    \midrule
+    mul & handout & 98.6 & 98.0 & 90.0 & 2.0 \\
+    mul\_round & handout & 94.8 & 95.1 & 70.7 & 5.2 \\
+    column & handout & 97.7 & 97.9 & 89.3 & 2.2 \\
+    column labelled & handout & 98.0 & 98.3 & 91.3 & 1.7 \\
+    hybrid & handout & 98.2 & 98.4 & 91.3 & 2.0 \\
+    \midrule
+    mul & six & 98.7 & 98.3 & 90.7 & 1.8 \\
+    \textbf{hybrid (ours)} & six & 98.4 & \textbf{98.9} & \textbf{93.3} & \textbf{1.4} \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\textbf{Trace format (\cref{tab:traces}).} After SFT, every format reaches about 98\% except
+\texttt{mul\_round}. That format adds one extra step to the last subtraction of \abc{}
+(\texttt{5148 - 26 = 5100 + 22 = 5122}). The model often gets this step wrong, and \abc{} drops to
+71\%. Two other ways of splitting that subtraction (\texttt{mul\_sub}, \texttt{mul\_sub\_add}, not
+in the table) do not help: 97.8--98.3\% after GRPO. Working every addition and subtraction digit by
+digit (\texttt{column}) does not help either: the model makes fewer borrow mistakes but more mistakes
+when it writes the final number from its digits. The hybrid format works digit by digit only in the
+five short templates and writes each result digit (\texttt{75 - 23: 5-3=2, 7-2=5 = 52}). It gives the
+best model: 98.4\% after GRPO with the handout example in the prompt, and 98.9\% with one training
+example per template. Three other SFT changes made the model worse (99.1\% $\to$ 97.6--98.7\% in our
+first SFT-only runs): repeating the \abc{} questions two or three times, training for five epochs
+instead of three, and adding rules about carrying to the prompt.
+
+\textbf{Selecting and weighting the SFT data.} We also changed which data SFT trains on, keeping its number of
+steps and both GRPO stages (3 seeds). EpiSelect~\citep{su2026epiplexity} and ADO~\citep[reviewed by][]{chen2026datamixing}
+fit a power law to each template's loss and sample more from the templates predicted to improve
+most; EpiSelect needed a temperature of 0.01 instead of 1, as our losses are about 100 times smaller
+than in pretraining. RHO-LOSS~\citep[reviewed by][]{albalak2024survey} keeps the 32 of 128 random candidates
+whose loss most exceeds that of a reference model trained on the other half of the data, and
+Rho-1~\citep{lin2024rho1} trains on the 60\% of answer tokens with the largest such excess. The four
+end at 98.3--99.0\% (sampled error 1.2--1.7\%, Rho-1 closest) against 99.4\% (1.1\%) for shuffled
+epochs, none significantly different, and all lower \abc{} from 96.7\% to 91--94\%. Focal
+loss~\citep{lin2017focal} multiplies each token's loss by $(1-p)^2$ to give more weight to the rare
+tokens the model gets wrong. Its greedy accuracy after SFT matches the reference, while its sampled
+error rises from 2.2 to 15.9\%, because the factor stops raising a token's probability once that
+token is likely and the remaining doubt adds up over answers of 50 to 95 tokens. GRPO at $T=1$
+brings this back to 2.4\%, and the final model reaches 98.7\% (1.7\%). Dividing the
+factors by their mean keeps sampled error at 2.5\% after SFT and ends at the same 98.7\%.
+
+\begin{table}[t]
+  \caption{Adapter layout, LoRA variants and optimizer (SFT, then 200 GRPO steps).
+  Rank $r$ per projection; ``attn'' = q, k, v, o; ``MLP'' = gate, up, down; $\alpha$=32 unless
+  stated. Half-layer layouts double both ranks (attn/MLP) and $\alpha$, keeping our size and
+  scales. Params: trainable parameters. Sampled error after GRPO.}
+  \label{tab:lora}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{adjustbox}{max width=\columnwidth}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Layout or optimizer & Params & SFT & +GRPO & Samp. \\
+    \midrule
+    \textbf{attn $r$=1, MLP $r$=2, $\alpha$=32 (ours)} & 964,608 & 98.4 & 98.9 & 1.4 \\
+    \quad same, $\alpha$=16 & 964,608 & 98.7 & 98.7 & 2.0 \\
+    \quad same, $\alpha$=64 & 964,608 & 97.6 & 98.0 & 2.4 \\
+    attn only, $r$=7 & 946,176 & 98.4 & 98.6 & 1.9 \\
+    attn only, $r$=1 & 135,168 & 98.1 & 98.3 & 2.0 \\
+    MLP only, $r$=2 & 829,440 & 98.8 & 97.8 & 2.5 \\
+    layers 0--11 only, $r$=2/4, $\alpha$=64 & 964,608 & 98.7 & 98.4 & 1.9 \\
+    layers 12--23 only, $r$=2/4, $\alpha$=64 & 964,608 & 97.2 & 97.3 & 3.4 \\
+    all seven, $r$=1 & 549,888 & 99.0 & 99.1 & 1.2 \\
+    q, v only, $r$=8, $\alpha$=16 (starter) & 540,672 & 94.6 & 95.7 & 7.3 \\
+    \midrule
+    DoRA, all seven, $r$=1 & 854,016 & 99.0 & 98.5 & 2.0 \\
+    LoRA-FA (ours, $A$ frozen) & 559,104 & 98.3 & 98.7 & 1.7 \\
+    VeRA, all seven, $r$=1024 & 476,160 & 98.4 & 98.7 & 2.5 \\
+    (IA)$^3$, all seven & 399,360 & 98.9 & 98.0 & 2.5 \\
+    LoRA+ (ours), lr $3\times10^{-4}$ & 964,608 & 0.3 & 0.3 & 99.7 \\
+    \midrule
+    Muon, same learning rates & 964,608 & 98.1 & 97.8 & 2.4 \\
+    Muon, SFT lr $10^{-4}$ & 964,608 & 99.0 & 97.2 & 3.1 \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\textbf{Adapter layout (\cref{tab:lora}).} At almost the same size, rank 1 on all seven projection
+types (550k) beats the starter's rank 8 on q and v (541k) by 3.4 points after GRPO, has a sampled
+error six times lower, and matches our layout with 43\% fewer parameters. Rank 1 on the attention
+projections alone (135k parameters, 14\% of the budget) is not significantly worse either,
+and neither is adapting only the MLP or changing $\alpha$. The parameter budget was
+never the bottleneck; the starter's deficit comes from its placement or its small scale
+($\alpha/r=2$ against our 32). Depth matters more. The same budget on layers 0--11 matches our
+layout, while on layers 12--23 it is significantly worse (97.3\%, sampled error 3.4\%).
+
+\textbf{LoRA variants (\cref{tab:lora}).} We tried four LoRA variants reviewed by
+\citet{he2026unified} and (IA)$^3$~\citep{liu2022ia3}, all on the seven projection types of every
+layer. DoRA adds a
+trained magnitude per output feature to rank 1 everywhere. LoRA-FA keeps our layout but freezes
+every $A$ at its random initialization, so only $B$ trains. VeRA shares two frozen random rank-1024
+matrices across all layers and trains only scaling vectors, and (IA)$^3$ trains one scale per
+output feature. VeRA and (IA)$^3$ need a learning rate about 30 times higher than LoRA's; we chose
+$10^{-2}$ for both on SFT validation accuracy and divided it by 30 for GRPO, as for LoRA. DoRA,
+LoRA-FA, VeRA and (IA)$^3$ end within noise of our layout (98.0--98.7\% after GRPO), in line with
+the finding of \citet{he2026unified} that a well-tuned LoRA matches most of its variants. DoRA and
+VeRA also make GRPO 70\% and 60\% slower. LoRA+ multiplies the learning rate of $B$ by 16 and
+diverges at our learning rate; at $10^{-4}$ it reaches 96.0\% after SFT.
+
+\textbf{Optimizer.} Muon~\citep{jordan2024muon}, with its update rescaled to match AdamW's
+size~\citep{liu2025muon}, matches our best SFT results when its learning rate is lowered to
+$10^{-4}$ (99.0\% on all three seeds), but GRPO with Muon then degrades it to 97.2\%. On rank-1
+adapters Muon reduces to normalized momentum SGD, and normalizing noisy policy gradients appears to
+amplify them. AdamW stays the best choice for both stages.
+
+\begin{table}[t]
+  \caption{GRPO after SFT, one change at a time (200 steps from the same SFT
+  adapters). Signal = \% of groups with mixed rewards over steps 1--50. Minutes of training on one L40S.
+  Middle block: variants of the algorithm (see text); the
+  last two use each batch of samples for 2 optimizer steps (400 steps). Positive (negative) only:
+  advantages below (above) zero are set to zero.}
+  \label{tab:grpo}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{adjustbox}{max width=\columnwidth}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Change & Val. & \abc{} & Samp. & Signal & Min. \\
+    \midrule
+    none ($G$=16, $T$=1, lr $10^{-5}$) & 98.9 & 93.3 & 1.4 & 5.6 & 45 \\
+    $G=8$ & 98.6 & 91.3 & 1.7 & 4.1 & 27 \\
+    $G=32$ & 99.0 & 94.0 & 1.5 & 8.6 & 86 \\
+    $T=0.7$ & 98.9 & 93.3 & 1.8 & 2.8 & 45 \\
+    $T=1.4$ & 98.9 & 94.0 & 1.5 & 26.8 & 46 \\
+    lr $5\times10^{-6}$ & 99.3 & 96.0 & 1.4 & 6.2 & 47 \\
+    lr $3\times10^{-5}$ & 98.7 & 92.7 & 1.8 & 6.0 & 47 \\
+    hard questions only & 99.1 & 94.7 & 1.2 & 12.6 & 47 \\
+    16 questions per step & 98.3 & 90.0 & 1.7 & 5.4 & 88 \\
+    cosine decay & 99.2 & 95.3 & 1.3 & 5.6 & 45 \\
+    KL penalty $\beta=0.04$ & 98.9 & 94.7 & 2.1 & 5.9 & 49 \\
+    \midrule
+    \texttt{grpo} loss (per answer) & 99.3 & 96.0 & 1.1 & 6.1 & 45 \\
+    Dr.~GRPO & 98.8 & 94.0 & 1.7 & 6.0 & 45 \\
+    binary reward & 99.1 & 94.7 & 1.4 & 5.6 & 45 \\
+    partial credit for correct steps & 98.7 & 94.7 & 1.6 & 5.8 & 46 \\
+    first-error credit & 99.1 & 94.7 & 1.3 & 5.6 & 45 \\
+    PPO-style reuse & 98.4 & 94.7 & 1.9 & 7.2 & 79 \\
+    GSPO & 98.7 & 93.3 & 1.6 & 7.2 & 77 \\
+    \midrule
+    positive advantages only & 98.9 & 94.7 & 2.2 & 6.1 & 45 \\
+    negative advantages only & 98.9 & 93.3 & 1.4 & 5.7 & 45 \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\textbf{GRPO hyperparameters after SFT (\cref{tab:grpo}).} The settings that the handout
+singles out, temperature and group size, act on the signal as expected: from $T=0.7$ to
+$T=1.4$ the share of informative groups grows from 2.8\% to 26.8\%, and from $G=8$ to $G=32$ from
+4.1\% to 8.6\% at three times the cost. Accuracy barely moves. Training only on the 600 hard
+questions doubles the signal and gives the lowest and most consistent sampled error (1.2--1.3\% on
+every seed), a direct application of the observation that solved questions carry no gradient. A
+lower learning rate is safer than a higher one, and a KL penalty towards the base model raises the
+sampled error. None of these differences is significant, however: the
+reference run of seed 1 dipped to 98.0\%, and the rows that look best (cosine
+decay, $5\times10^{-6}$, hard questions only) mostly avoid that dip. \Cref{sec:analysis} discusses
+the last two rows.
+
+\textbf{GRPO variants (\cref{tab:grpo}).} The middle block changes the algorithm itself. Two rows
+change the loss: the per-answer length normalization of the original GRPO (\texttt{grpo}), and
+Dr.~GRPO (\texttt{dr\_grpo} without the division by $s_R$). Two change the reward: a binary reward,
+and partial credit of up to 0.4 for the share of arithmetically correct steps in a wrong answer.
+First-error credit keeps the reward but penalizes a wrong answer only from its first wrong
+character to the end of that line, found by comparing it with the script's reference solution. The
+last two use each batch of samples for two optimizer steps, so that clipping can act: PPO-style
+with token ratios, and GSPO, which clips one ratio per answer (the geometric mean of its token
+ratios) to $[1-3\cdot10^{-4},\,1+4\cdot10^{-4}]$. None of the seven differs significantly from our
+recipe. The binary reward could not differ much: after SFT nearly
+every answer has a valid \texttt{FINAL} line, and in a group of valid answers the two rewards
+differ by an affine map that the normalization removes. PPO-style reuse clipped fewer than 0.01\%
+of tokens, so it amounts to a second gradient step on the same samples; GSPO clipped about 1\% of
+answers. Both cost 1.7 times as much and gained nothing.
+
+From the base model, without SFT, every GRPO variant we tried (KL penalty, easy-to-hard
+curriculum, a binary reward, partial credit for correct steps, Muon)
+ends at 94--95\% with \abc{} at 65--70\%: GRPO cannot discover two-digit multiplication by itself
+within our budget. We did not try a length penalty: our answers never approach the 128-token limit
+(\abc{} answers average 95 tokens, at most 104).
+
+\begin{table}[t]
+  \caption{Continuing GRPO from the stage-1 models (step 200; 98.9\% validation, 1.4\% sampled
+  error), 200 more steps. Every row starts from the same checkpoints.}
+  \label{tab:continuation}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{adjustbox}{max width=\columnwidth}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Continuation & Val. & \abc{} & Samp. & Signal \\
+    \midrule
+    $T=1.0$, \texttt{bnpo}, std & 98.6 & 91.3 & 1.5 & 1.5 \\
+    \textbf{$T=1.4$, \texttt{bnpo}, std (ours)} & 99.2 & 95.3 & 1.2 & 18.9 \\
+    $T=1.4$, branched rollouts & 99.1 & 94.7 & 1.2 & 25.3 \\
+    \midrule
+    $T=1.4$, \texttt{bnpo}, no std & 99.3 & 96.0 & 1.0 & 19.7 \\
+    $T=1.4$, \texttt{grpo}, std & 98.7 & 92.0 & 1.0 & 15.0 \\
+    $T=1.4$, \texttt{dr\_grpo}, std & \textbf{99.7} & \textbf{98.0} & \textbf{0.8} & 19.4 \\
+    $T=1.4$, \texttt{dr\_grpo}, no std & 99.1 & 94.7 & 1.2 & 18.6 \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table*}[t]
+  \caption{What GRPO changes, by the amount of SFT data. Each cell reads ``after SFT $\to$ after 200
+  GRPO steps''; the last row continues our recipe with the $T=1.4$ stage (200 steps). Error counts
+  are totals over all runs (7,200 samples, 8 per validation question at $T=1$). Pass@8: questions solved by at least one of 8 samples. Each wrong
+  sample is classified by its first wrong step against the reference solution: a carry or borrow in a
+  written-out column; an addition or subtraction that the format writes in one step (only in \abc{},
+  e.g.\ \texttt{3500 + 490 = 3990}); or any other error (copying, format, multiplication facts).}
+  \label{tab:analysis}
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    SFT data & Val. (\%) & Sampled err. (\%) & Pass@8 (\%) & Carry/borrow & One-step $\pm$ & Other errors \\
+    \midrule
+    10\% (180 questions) & 66.7 $\to$ 85.3 & 44.7 $\to$ 15.7 & 85.8 $\to$ 92.2 & 1,631 $\to$ 652 & 138 $\to$ 127 & 1,446 $\to$ 353 \\
+    25\% (450) & 88.0 $\to$ 94.0 & 18.5 $\to$ 6.7 & 97.3 $\to$ 97.9 & 792 $\to$ 170 & 171 $\to$ 149 & 369 $\to$ 161 \\
+    50\% (900) & 97.0 $\to$ 98.2 & 5.4 $\to$ 2.4 & 99.6 $\to$ 99.4 & 91 $\to$ 14 & 180 $\to$ 119 & 115 $\to$ 43 \\
+    100\% (1,800) & 98.4 $\to$ 98.9 & 2.2 $\to$ 1.4 & 99.9 $\to$ 99.7 & 8 $\to$ 6 & 124 $\to$ 84 & 29 $\to$ 12 \\
+    100\%, then $T=1.4$ stage & 98.4 $\to$ 99.2 & 2.2 $\to$ 1.2 & 99.9 $\to$ 99.6 & 8 $\to$ 0 & 124 $\to$ 82 & 29 $\to$ 6 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Continuing GRPO and loss normalization}
+\label{sec:loss}
+
+\Cref{tab:continuation} continues each stage-1 model for 200 more steps. At $T=1.0$ almost no group
+is informative and the model drifts down; at $T=1.4$ it keeps improving slowly. We also tried
+\emph{branched rollouts}, which restart sampling from prefixes of the reference trace cut just before
+risky steps, a form of teacher guidance. They give the most signal of all (25\% of groups) and the
+same accuracy: after SFT the remaining errors are rare, scattered slips, and more informative
+groups did not remove them.
+
+The lower half of \cref{tab:continuation} decomposes the loss. With the \texttt{grpo} loss each
+answer weighs the same regardless of its length, so a token of a 95-token \abc{} answer gets a third
+of the weight of a token of a 32-token \texttt{a-b} answer. In this continuation (one seed) \abc{}
+accuracy is then the lowest (92\%), but in stage 1 over three seeds the same loss gives the highest
+(96\%, \cref{tab:grpo}). Dividing by the group's standard deviation favours nearly solved groups:
+with binary rewards, $1/s_R$ is 4.1 when one answer in 16 is wrong but 2.0 when half are. Removing
+either bias alone helps in this continuation, but removing both (Dr.~GRPO) does not, in either
+stage. The best continuation, \texttt{dr\_grpo} with the standard deviation, has a lower sampled
+error than our recipe on all three seeds at steps 100 and 200 and reaches 99.7\% greedy accuracy on
+average. The 0.4-point difference is not significant; averaged over all checkpoints from
+step 25 to 200 the two settings are tied (99.2\%), and the comparison repeated from cosine-decay
+stage-1 models showed no gain. We kept the plain \texttt{bnpo} recipe.
+
+\subsection{Successes and failures}
+
+\begin{table}[t]
+  \caption{Representative outputs on validation questions. (1)--(2): final model, correct. (3)--(4):
+  the same \abc{} question for the GRPO-only model (one of 8 samples at $T=1$) and the supplied
+  baseline, both wrong. (5): the final model's only validation error (the wrong step is underlined).}
+  \label{tab:examples}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{}p{0.97\columnwidth}@{}}
+    \toprule
+    \textbf{(1)} \texttt{(75 - 23) * 7} $=364$, final model \\[1pt]
+    \ttfamily 75 - 23: 5-3=2, 7-2=5 = 52\newline 52 * 7 = 350 + 14: 0+4=4, 5+1=6 = 364\newline FINAL: 364 \\
+    \midrule
+    \textbf{(2)} \texttt{66 * 78 - 26} $=5122$, final model \\[1pt]
+    \ttfamily 66 * 78 = 66 * 70 + 66 * 8\newline 66 * 8 = 480 + 48 = 528\newline 66 * 70 = 4200 + 420 =
+    4620\newline 4620 + 528 = 5148\newline 5148 - 26 = 5122\newline FINAL: 5122 \\
+    \midrule
+    \textbf{(3)} same question, GRPO-only model \\[1pt]
+    \ttfamily 66 * 78 = 5268\newline 5268 - 26 = 5242\newline FINAL: 5242 \\
+    \midrule
+    \textbf{(4)} same question, supplied baseline \\[1pt]
+    \ttfamily FINAL: 502 \\
+    \midrule
+    \textbf{(5)} \texttt{57 * 79 - 22} $=4481$, final model \\[1pt]
+    \ttfamily 57 * 79 = 57 * 70 + 57 * 9\newline 57 * 9 = 450 + 63 = 513\newline 57 * 70 = 3500 + 490 =
+    \underline{4090}\newline 4090 + 513 = 4603\newline 4603 - 22 = 4581\newline FINAL: 4581 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:examples} shows typical outputs. The final model follows the hybrid format exactly: short
+operations are worked column by column (1), and \abc{} is decomposed into partial products (2). The
+GRPO-only model writes the same structure as the steps prompt but multiplies two-digit numbers in one
+step and gets the product wrong (3); the supplied baseline answers without any working (4). The final
+model's only validation error (5) is an addition with a carry that does not exist ($3500+490$ written
+as 4090). Its remaining errors under sampling are of the same kind: a borrow across the hundreds in
+the final subtraction ($7566-68$ written as 7598) and carries when summing partial products. On the
+test set, the 99.7\% checkpoints of the \texttt{dr\_grpo} runs disagree with the submitted model on
+0--7 of the 600 answers, all on hard questions and most by exactly 100 or 1,000, as a dropped borrow
+or carry would produce.
+
+% ------------------------------------------------------------------------------------------------
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/data_scaling.pdf}
+  \vskip -0.1in
+  \caption{SFT on part of the 1,800 training questions, then the same 200 GRPO steps on all of them
+  (lines: mean; dots: individual runs). (a) Greedy validation accuracy. (b) Sampled error, log
+  scale. GRPO's gain shrinks as SFT gets stronger, and in accuracy GRPO never lifts a model to the
+  level of SFT alone on the next larger amount of data.}
+  \label{fig:scaling}
+\end{figure}
+
+\section{What GRPO changes}
+\label{sec:analysis}
+
+\textbf{Which questions GRPO changes.} After full SFT the model already solves 99.9\% of the
+validation questions in at least one of 8 samples (\cref{tab:analysis}). GRPO raises the share of
+correct samples but not the share of questions ever solved, which drifts down slightly, as several
+studies find for RL on larger models~\citep[\S4.1]{zhang2025survey}. Over the three seeds, 40 of the
+62 pairs of question and seed that SFT solved only sometimes became always solved after both GRPO
+stages, while 7 of 837 always-solved pairs regressed. With a weak SFT model (10\% of the data) GRPO
+does extend what the model can solve: of the 128 pairs that SFT never solved in 8 samples, GRPO
+makes 88 solvable, and pass@8 rises from 85.8 to 92.2\%.
+
+\textbf{Which errors GRPO removes.} We classified the first wrong step of every wrong sample against
+the reference solution (\cref{tab:analysis}). At every amount of SFT data, GRPO removes most errors
+in written-out columns (carries and borrows: 1,631 $\to$ 652 after 10\% SFT and 91 $\to$ 14
+after 50\%) and most copying and format errors. It barely changes the errors in the additions and the
+subtraction that the hybrid format writes in one step inside \abc{} (138 $\to$ 127 after 10\% SFT).
+They make up 93\% of the sampled errors left after the $T=1.4$ stage, and the final model's only
+validation error is one of them (\cref{tab:examples}).
+
+\textbf{Less SFT data (\cref{fig:scaling}).} We reran the pipeline with SFT on 10, 25 or 50\% of the
+training questions (stratified by template; 3 epochs), followed by the same 200 GRPO steps on all
+questions. The weaker the SFT model, the more GRPO adds: +18.6 points after 10\%, +6.0 after 25\%,
++1.2 after 50\% and +0.5 after all of it. It removes 55 to 65\% of the sampled errors in each case
+except the last (36\%), where 94\% of groups are already uniform. GRPO still does not replace SFT
+data: SFT alone on 25\% of the questions beats 10\% plus GRPO (88.0 vs 85.3\%), and 50\% beats 25\%
+plus GRPO (97.0 vs 94.0\%). Doubling the SFT data adds less than two minutes of training,
+while the 200 GRPO steps take 45.
+
+\textbf{Positive and negative advantages (\cref{tab:grpo}).} After SFT a typical informative group
+has 15 correct answers and one wrong one. After normalization the correct answers get an advantage
+of $+0.25$ each and the wrong one $-3.75$. The two halves have the same total, but the positive half
+raises tokens that the model already predicts with probability close to one, where the gradient of
+the log-probability, $1-p$, almost vanishes, while the negative half falls on the token where the
+model slipped. Keeping only one half confirms this. With negative advantages alone the sampled error
+falls exactly as with both (1.4\%); with positive advantages alone it stays at its SFT level (2.2\%,
+significantly worse), and carry and borrow errors rise from 8 to 23. \citet{zhu2025negative} found
+that negative samples alone train larger models about as well as full RL. Penalizing only from
+the first wrong line (first-error credit) did not help further.
+
+\textbf{Which parts of the adapter matter.} Switching off parts of the final adapter at inference
+suggests that the MLP adapters carry most of the skill (validation accuracy 56.7\% without them,
+95.7\% without the attention adapters) and that the middle layers matter most (49.9\% without layers
+8--15, 79.2\% without 0--7, 95.9\% without 16--23). Training each part alone gives a different
+picture (\cref{tab:lora}): rank-1 attention adapters alone reach 98.3\% and are not significantly
+worse than the full layout. Trained jointly, the MLP adapters, which hold 86\% of the parameters,
+take over the work and the attention adapters come to depend on them, so switching a part off
+measures how much the rest of the adapter relies on it. Both views agree on depth: the same budget
+on the last 12 layers alone is significantly worse, and switching off layers 16--23 costs least.
+GRPO did not lower the sampled error with MLP-only adapters (2.3 $\to$ 2.5\%) or with (IA)$^3$ (2.6
+$\to$ 2.5\%), the only two of our adapters where it did not; with three seeds we cannot tell why.
+GRPO changes our adapter little: the norm of its change to $\frac{\alpha}{r}BA$ is
+about 7\% of the SFT adapter's, with almost the same share in every projection type and layer
+block. Undoing the GRPO change in any half of the adapter (attention or MLP; first or last 12
+layers) raises the sampled error only from 1.07 to 1.32--1.47\%, against 2.24\% when it is undone
+everywhere, so the other half keeps two thirds or more of the gain.
+
+% ------------------------------------------------------------------------------------------------
+\section{Lessons learned}
+\label{sec:lessons}
+
+\textbf{Teach the procedure with SFT.} The reward only tells the model whether its final number is
+right. That is enough to learn the answer format and one-step operations, but not a multi-step
+procedure that the model almost never completes correctly by chance. A few minutes of SFT on
+script-built solutions did more than any GRPO run we tried, consistent with the common practice of
+a supervised cold start before RL~\citep{guo2025deepseekr1}. GRPO is worth most when SFT is weak,
+yet at every scale we tried, one more minute of SFT data beat 45 minutes of GRPO.
+
+\textbf{GRPO refines the format it is given.} GRPO removed the slips in the steps that the solutions
+write out and left those in the steps they compress. The next gain would need a format that also
+decomposes the additions and the subtraction of \abc{} within 128 tokens; more GRPO steps did not
+reduce those errors.
+
+\textbf{After SFT, GRPO learns from the wrong answers.} Higher temperature, larger groups, branched
+rollouts and hard-question filtering all multiplied the number of informative groups without a
+measurable gain. The useful signal is the rare wrong answer, which a 16-answer group seldom
+contains, and reinforcing the correct answers alone does not lower the error. Changing the loss
+normalization, the reward, the credit assignment or the importance ratio did not change the result
+either, and neither did the LoRA variant.
+
+An LLM coding assistant helped write the code, run the experiments, make the figures and tables, organize the repository and edit the text.
+
+\renewcommand{\bibfont}{\small}
+\bibliography{references}
+\bibliographystyle{icml2026}
+
+\end{document}

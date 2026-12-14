@@ -1,0 +1,24 @@
+# GRPO from the base model without SFT (the "GRPO only" row of Table 1).
+#   python scripts/train_grpo.py --config configs/grpo_only.yaml
+output: runs/grpo_only
+prompt: steps                # one operation per line, with the handout example (arith/prompts.py)
+reward: starter
+lora_layout: attn1_mlp2      # 964,608 trainable parameters
+train_split: train
+steps: 300
+lr: 1.0e-5
+lr_scheduler: constant_with_warmup
+warmup_steps: 10
+num_generations: 16
+prompts_per_step: 8
+micro_batch: 64
+temperature: 1.0
+max_completion_length: 128
+beta: 0.0
+loss_type: bnpo
+epsilon: 0.2
+epsilon_high: 0.28
+scale_rewards: 1
+eval_every: 25
+eval_splits: [validation]
+seed: 42

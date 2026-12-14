@@ -1,0 +1,11 @@
+# training outputs (checkpoints, logs, evaluations)
+runs/
+logs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# LaTeX build files
+report/*.log
+report/*.blg
+report/*.aux

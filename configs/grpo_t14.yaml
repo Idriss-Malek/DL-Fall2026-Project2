@@ -1,0 +1,25 @@
+# Stage 2: GRPO continued from the stage-1 step-200 adapter at temperature 1.4 with another seed.
+# The submitted model is the step-75 checkpoint (runs/grpo_t14/checkpoints/step_75).
+#   python scripts/train_grpo.py --config configs/grpo_t14.yaml
+output: runs/grpo_t14
+init_adapter: runs/grpo/checkpoints/step_200
+prompt: cases_examples
+reward: starter
+train_split: train
+steps: 75
+lr: 1.0e-5
+lr_scheduler: constant_with_warmup
+warmup_steps: 10
+num_generations: 16
+prompts_per_step: 8
+micro_batch: 64
+temperature: 1.4             # the only change besides the seed: more groups with mixed rewards
+max_completion_length: 128
+beta: 0.0
+loss_type: bnpo
+epsilon: 0.2
+epsilon_high: 0.28
+scale_rewards: 1
+eval_every: 25
+eval_splits: [validation]
+seed: 142                    # 100 + the stage-1 seed

@@ -1,0 +1,16 @@
+# Stage 0: SFT warm start on script-written solutions (arith/traces.py), as for the submitted model.
+#   python scripts/train_sft.py --config configs/sft.yaml
+# Any option can be overridden on the command line, e.g. --seed 1 --output runs/sft_seed1.
+output: runs/sft
+prompt: cases_examples       # system prompt with one solved training question per template (arith/prompts.py)
+trace_style: hybrid          # solution format (arith/traces.py)
+lora_layout: attn1_mlp2      # rank 1 on q/k/v/o, rank 2 on gate/up/down: 964,608 trainable parameters
+train_split: train           # all 1,800 training questions
+epochs: 3
+lr: 3.0e-4
+batch_size: 32
+micro_batch: 8               # gradient accumulation: 4 micro-batches of 8 per optimizer step
+warmup_ratio: 0.05
+lr_scheduler: cosine
+eval_splits: [validation]    # greedy validation accuracy after each epoch (selection only, never trained on)
+seed: 42

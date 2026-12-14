@@ -1,0 +1,62 @@
+{
+  "all": {
+    "n": 600,
+    "valid": 1.0,
+    "truncated": 0.0,
+    "mean_tokens": 48.74333333333333
+  },
+  "easy": {
+    "n": 200,
+    "valid": 1.0,
+    "truncated": 0.0,
+    "mean_tokens": 32.2
+  },
+  "medium": {
+    "n": 200,
+    "valid": 1.0,
+    "truncated": 0.0,
+    "mean_tokens": 39.365
+  },
+  "hard": {
+    "n": 200,
+    "valid": 1.0,
+    "truncated": 0.0,
+    "mean_tokens": 74.665
+  },
+  "a+b": {
+    "n": 100,
+    "valid": 1.0,
+    "truncated": 0.0,
+    "mean_tokens": 33.54
+  },
+  "a-b": {
+    "n": 100,
+    "valid": 1.0,
+    "truncated": 0.0,
+    "mean_tokens": 30.86
+  },
+  "a*d": {
+    "n": 100,
+    "valid": 1.0,
+    "truncated": 0.0,
+    "mean_tokens": 38.16
+  },
+  "a+d*d": {
+    "n": 100,
+    "valid": 1.0,
+    "truncated": 0.0,
+    "mean_tokens": 40.57
+  },
+  "(a-b)*d": {
+    "n": 100,
+    "valid": 1.0,
+    "truncated": 0.0,
+    "mean_tokens": 56.0
+  },
+  "a*b-c": {
+    "n": 100,
+    "valid": 1.0,
+    "truncated": 0.0,
+    "mean_tokens": 93.33
+  }
+}
